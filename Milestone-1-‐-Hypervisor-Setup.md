@@ -31,3 +31,6 @@
 <img width="770" height="236" alt="image" src="https://github.com/user-attachments/assets/599cbc5f-6a97-4cae-b15a-70909548b462" />
 * Now that that's done, add the ESXI Installer to your USB via Rufus. This overwrote my gparted data, which is fine. Plug the USB back into the server and use F11 again to boot into the USB. This should bring up the VMWare ESXi loading screen.
 <img width="1001" height="888" alt="image" src="https://github.com/user-attachments/assets/1fecc2be-808c-43e9-ad1d-92000e5d1355" />
+* Set a root password. DO NOT FORGET THIS PASSWORD. From there, confirm the install.
+<img width="775" height="502" alt="image" src="https://github.com/user-attachments/assets/f4e0ab22-46f7-4597-83d4-3d8ef0e13186" />
+
