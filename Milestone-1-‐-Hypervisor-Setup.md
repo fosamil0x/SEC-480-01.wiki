@@ -52,3 +52,6 @@
 * From there, I created a port group to the 480 switch with the same name.
 <img width="841" height="222" alt="image" src="https://github.com/user-attachments/assets/40f29018-a4cf-4193-b6b0-155323af7460" />
 
+* I then added a new folder for ISOs to my datastore2. Under Storage, select your datastore and add a directory called ISOs.
+<img width="735" height="176" alt="image" src="https://github.com/user-attachments/assets/05da7258-db38-4f8a-b21f-bb255d9ac71d" />
+
