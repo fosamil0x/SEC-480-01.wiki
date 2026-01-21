@@ -3,7 +3,7 @@
 ## Walkthrough
 ### Rufus and ESXi Initial Setup
 * Download Rufus from the Windows store. This requires admin privs, so get help from a professor or a member of the DevOps team at Leahy.
-* Plug in a USB stick to your computer and open Rufus. Select an ISO (the ESXi ISO) to add to the USB stick. Hit start and allow it to run.
+* Plug in a USB stick to your computer and open Rufus. Select an ISO (the ESXi ISO ideally, but I used the gparted ISO so I could wipe my server) to add to the USB stick. Hit start and allow it to run.
 * Plug in the USB to your server and access your server via IPMI. Use your assigned IP address and credentials. 
 * Navigate to Remote Control -> iKVM/HTML5 and open your server. On your server, select power control and then restart the server. Once it boots, hit the virtual keyboard and use F11 to get to the boot menu
 <img width="945" height="805" alt="image" src="https://github.com/user-attachments/assets/92d7e29c-62f9-444d-9c9a-6362c09b763d" />
@@ -126,8 +126,11 @@
 * Open your MGMT VM and use the Install Xubuntu icon on the desktop to install Xubuntu (shocker). Go through the default options and create a sudo user for now. I used the Minimal Install option. For the user, I used the default champuser username and password. # NOTE: This install may take a while, so don't worry if it is being slow. Go grab coffee if you get too bored :) I started mine at 6:13 and it was done at 6:30, so it took around 20 minutes.
 <img width="368" height="379" alt="image" src="https://github.com/user-attachments/assets/b80638cb-c29c-4eb6-8988-42dc0b2f863f" />
 
-* Once the install is complete, use `sudo -i` to become a root user and then use `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` to pull the script onto your VM. Make it executable with `chmod +x ubuntu-desktop.sh` and run it using `./ubuntu-desktop.sh`. Let the script run, which may take a little bit.
+* Once the install is complete, restart the VM. Login using champuser, then use `sudo -i` to become a root user and then use `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` to pull the script onto your VM. Make it executable with `chmod +x ubuntu-desktop.sh` and run it using `./ubuntu-desktop.sh`. Let the script run, which may take a little bit.
 
 * Run `shutdown -h now` once the script has finished and the new user is created.
 
 * Edit the settings to set the CD/DVD drive back to Host Device and save the change. Give it a second to save, then create a snapshot at this stage. After the snapshot is created, change the network adapter to be on the 480 network you created and boot the VM up again.
+
+* Log in as champuser, then set up networking. Use the edit connections button to get to your netplan and add your proper addressing information.
+<img width="685" height="562" alt="image" src="https://github.com/user-attachments/assets/c892993c-13e1-4593-939c-632d02f12514" />
