@@ -59,5 +59,5 @@
 
 * Next, make a new VM called 480-fw for your firewall stored on datastore2. Use the guest OS family of Linux and OS version of Linux 10 Debian 64bit. I set the hard disk to thin provision (allows up to the required storage but does not automatically allocate all of it). I also set the CD/DVD media to use the vyos ISO that I uploaded to datastore2. Additionally, I added a new network adapter for VM Network. 
 
-*At this point, I have two VMs, two datastores (with ISOs on datastore2), and a new network and port group for 480-internal.
+* At this point, I have two VMs, two datastores (with ISOs on datastore2), and a new network and port group for 480-internal.
 <img width="1035" height="473" alt="image" src="https://github.com/user-attachments/assets/4b26fc25-5c28-4450-92b8-c6b0984e49ef" />
