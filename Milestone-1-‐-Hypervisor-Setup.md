@@ -1,21 +1,6 @@
 # Hypervisor Setup
 
-## General Steps
-* Access the server console iKVM
-* Boot to an ESXi8 Installer USB Stick. Use RUFUS to create the bootable USB, download from Microsoft store
-* Install ESXi
-* Configure the Management Network
-* You may or may not get a DHCP assignment, regardless, use a static assignment based on the host IP given to you in the course IP spreadsheet
-* Access the ESXi web interface
-* Remove the IPMI interface connection *OPTIONAL*
-* Configure any secondary datastores available
-* You may have a secondary datastore that has existing files, VMs, or partitions. If so, please delete that datastore entirely and recreate
-* Create a virtual 480-WAN
-* Use ISOs & Networking demo above
-* Deploy your cyber.local gateway system called 480-fw
-* Deploy a 480-WAN based virtual machine (xubuntu-wan)
-
-## Detailed Steps
+## Walkthrough
 ### Rufus and ESXi Initial Setup
 * Download Rufus from the Windows store. This requires admin privs, so get help from a professor or a member of the DevOps team at Leahy.
 * Plug in a USB stick to your computer and open Rufus. Select an ISO (the ESXi ISO) to add to the USB stick. Hit start and allow it to run.
