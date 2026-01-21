@@ -55,3 +55,6 @@
 * I then added a new folder for ISOs to my datastore2. Under Storage, select your datastore and add a directory called ISOs.
 <img width="735" height="176" alt="image" src="https://github.com/user-attachments/assets/05da7258-db38-4f8a-b21f-bb255d9ac71d" />
 
+* I made an ubuntu VM named 480-mgmt-luc. I used the guest OS family of Linux and OS version of ubuntu 64bit. I set the hard disk to thin provision (allows up to the required storage but does not automatically allocate all of it). I also set the CD/DVD media to us the ubuntu ISO that I uploaded to datastore2.
+
+* Next, make a new VM called 480-fw for your firewall stored on datastore2. Use the guest OS family of Linux and OS version of Linux 10 Debian 64bit. 
