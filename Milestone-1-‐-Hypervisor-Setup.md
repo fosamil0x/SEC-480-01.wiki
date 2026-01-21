@@ -57,10 +57,33 @@
 
 * I made an ubuntu VM named 480-mgmt-luc. I used the guest OS family of Linux and OS version of ubuntu 64bit. I set the hard disk to thin provision (allows up to the required storage but does not automatically allocate all of it). I also set the CD/DVD media to use the ubuntu ISO that I uploaded to datastore2.
 
-* Next, make a new VM called 480-fw for your firewall stored on datastore2. Use the guest OS family of Linux and OS version of Linux 10 Debian 64bit. I set the hard disk to thin provision (allows up to the required storage but does not automatically allocate all of it). I also set the CD/DVD media to use the vyos ISO that I uploaded to datastore2. Additionally, I added a new network adapter for VM Network. 
+* Next, make a new VM called 480-fw for your firewall stored on datastore2. Use the guest OS family of Linux and OS version of Linux 10 Debian 64bit. I set the hard disk to thin provision (allows up to the required storage but does not automatically allocate all of it). I also set the CD/DVD media to use the vyos ISO that I uploaded to datastore2. Additionally, I added a new network adapter for 480-internal.
+<img width="987" height="701" alt="image" src="https://github.com/user-attachments/assets/3318c2ee-b553-4dac-ab80-dc2b255e27b3" />
 
 * At this point, I have two VMs, two datastores (with ISOs on datastore2), and a new network and port group for 480-internal.
 <img width="1035" height="473" alt="image" src="https://github.com/user-attachments/assets/4b26fc25-5c28-4450-92b8-c6b0984e49ef" />
 
 ### Configuring vyos 480-fw-luc
-* The version of vyos from the ISO we were given is a rolling image, meaning that we need to install the image before proceeding with significant changes. Login using the default credentials (u:vyos p:vyos) and enter `install image` into the console. Go through the default options for everything (Yes, enter, etc). After going through that, reboot the system and log back into the console. 
+* The version of vyos from the ISO we were given is a rolling image, meaning that we need to install the image before proceeding with significant changes. Login using the default credentials (u:vyos p:vyos) and enter `install image` into the console. Go through the default options for everything (Yes, enter, etc). After going through that, reboot the system and log back into the console. Upon logging in, enter the following commands: configure
+
+> show interfaces
+
+> delete interfaces ethernet eth0 hw-id
+
+> delete interfaces ethernet eth1 hw-id
+
+> commit
+
+> save
+
+> set interfaces ethernet eth0 address dhcp
+
+> set service ssh listen-address 0.0.0.0
+
+> commit
+
+> save
+
+> exit
+
+> poweroff
