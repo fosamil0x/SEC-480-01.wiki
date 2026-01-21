@@ -129,4 +129,5 @@
 * Once the install is complete, use `sudo -i` to become a root user and then use `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` to pull the script onto your VM. Make it executable with `chmod +x ubuntu-desktop.sh` and run it using `./ubuntu-desktop.sh`. Let the script run, which may take a little bit.
 
 * Run `shutdown -h now` once the script has finished and the new user is created.
+
 * Edit the settings to set the CD/DVD drive back to Host Device and save the change. Give it a second to save, then create a snapshot at this stage. After the snapshot is created, change the network adapter to be on the 480 network you created and boot the VM up again.
