@@ -2,15 +2,12 @@
 
 ## General Steps
 * Access the server console iKVM
-* Boot to an ESXi8 Installer USB Stick
-* Use RUFUS to create the bootable USB, download from Microsoft store
-* You may also use alternatives like Ventoy or BalenaEtcher 
+* Boot to an ESXi8 Installer USB Stick. Use RUFUS to create the bootable USB, download from Microsoft store
 * Install ESXi
 * Configure the Management Network
 * You may or may not get a DHCP assignment, regardless, use a static assignment based on the host IP given to you in the course IP spreadsheet
 * Access the ESXi web interface
-* Remove the IPMI interface connection
-* This is optional, we currently have enough interfaces on our switches in the course rack for everyone to leave in the IPMI connection if you choose.
+* Remove the IPMI interface connection *OPTIONAL*
 * Configure any secondary datastores available
 * You may have a secondary datastore that has existing files, VMs, or partitions. If so, please delete that datastore entirely and recreate
 * Create a virtual 480-WAN
