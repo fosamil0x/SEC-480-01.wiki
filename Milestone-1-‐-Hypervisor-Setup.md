@@ -55,7 +55,7 @@
 * I then added a new folder for ISOs to my datastore2. Under Storage, select your datastore and add a directory called ISOs.
 <img width="735" height="176" alt="image" src="https://github.com/user-attachments/assets/05da7258-db38-4f8a-b21f-bb255d9ac71d" />
 
-* I made an ubuntu VM named 480-mgmt-luc. I used the guest OS family of Linux and OS version of ubuntu 64bit. I set the hard disk to thin provision (allows up to the required storage but does not automatically allocate all of it). I also set the CD/DVD media to use the ubuntu ISO that I uploaded to datastore2.
+* I made an ubuntu VM named 480-mgmt-luc. I used the guest OS family of Linux and OS version of ubuntu 64bit. I set the hard disk to thin provision (allows up to the required storage but does not automatically allocate all of it). I set it to have 2 CPUs, 3GB of RAM, and 30GB of storage. I also set the CD/DVD media to use the ubuntu ISO that I uploaded to datastore2. Lastly, I set it to the VM Network so I can do some initial setup.
 
 * Next, make a new VM called 480-fw for your firewall stored on datastore2. Use the guest OS family of Linux and OS version of Linux 10 Debian 64bit. I set the hard disk to thin provision (allows up to the required storage but does not automatically allocate all of it). I also set the CD/DVD media to use the vyos ISO that I uploaded to datastore2. Additionally, I added a new network adapter for 480-internal.
 <img width="987" height="701" alt="image" src="https://github.com/user-attachments/assets/3318c2ee-b553-4dac-ab80-dc2b255e27b3" />
@@ -87,3 +87,58 @@
 > exit
 
 > poweroff
+
+* After the VM is off, set the CD/DVD drive to Host Device in the VM settings and save the change. Now is also a good time to make a snapshot. Boot the machine up again and use the following commands:
+
+> show interfaces
+
+> configure
+
+> delete interfaces ethernet eth0 address dhcp
+
+> set interfaces ethernet eth0 address 192.168.3.X/24 # This is your fw-eth0 IP!!!
+
+> commit
+
+> save
+
+> ping 192.168.3.250 # This is the default gateway for the Freeman lab. This should work at this point, so if it doesn't, check your cabling and addressing.
+
+> set protocols static route 0.0.0.0/0 next-hop 192.168.3.250
+
+> set interfaces ethernet eth0 description CYBERLAB
+
+> set interfaces ethernet eth1 description 480-WAN
+
+> set interfaces ethernet eth1 address 10.0.17.2/24 # This is your internal fw-eth1 IP. Everyone should have the same one since it's internal.
+
+> set system name-server 192.168.4.4
+
+> set system name-server 192.168.4.5
+
+> set service dns forwarding listen-address 10.0.17.2
+
+> set service dns forwarding allow-from 10.0.17.0/24
+
+> set service dns forwarding system
+
+> set nat source rule 10 source address 10.0.17.0/24
+
+> set nat source rule 10 outbound-interface eth0
+
+> set nat source rule 10 translation address masquerade
+
+> set system host-name 480-fw-NAME
+
+> commit
+
+> save
+
+* At this point, you should be able to ping google.com from your firewall VM.
+
+### Configuring mgmt 480-mgmt-luc
+
+* Open your MGMT VM and use the web browser to navigate to [this setup script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh)
+<img width="933" height="669" alt="image" src="https://github.com/user-attachments/assets/0076c5b3-2995-4e06-a088-fd84f22189cb" />
+
+* Use `sudo -i` to become a root user and then use `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` to pull the script onto your VM. Make it executable with `chmod +x ubuntu-desktop.sh` and run it using `./ubuntu-desktop.sh`. Let the script run, which may take a little bit. 
