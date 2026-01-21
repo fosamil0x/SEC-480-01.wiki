@@ -141,4 +141,13 @@
 * Open your MGMT VM and use the web browser to navigate to [this setup script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh)
 <img width="933" height="669" alt="image" src="https://github.com/user-attachments/assets/0076c5b3-2995-4e06-a088-fd84f22189cb" />
 
-* Use `sudo -i` to become a root user and then use `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` to pull the script onto your VM. Make it executable with `chmod +x ubuntu-desktop.sh` and run it using `./ubuntu-desktop.sh`. Let the script run, which may take a little bit. 
+* Use `sudo -i` to become a root user and then use `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` to pull the script onto your VM. Make it executable with `chmod +x ubuntu-desktop.sh` and run it using `./ubuntu-desktop.sh`. Let the script run, which may take a little bit.
+
+* After this, I made a sudo user to have as a regular account for this VM. Use the following steps as root for that:
+
+> adduser champuser # then add your password, I used Ch@mpl@1n!25 which is a default password for other cyber VMs
+
+> usermod -aG sudo champuser
+
+* Run `shutdown -h now` once the script has finished and the new user is created.
+* Edit the settings to set the CD/DVD drive back to Host Device and save the change. Give it a second to save, then create a snapshot at this stage. After the snapshot is created, change the network adapter to be on the 480 network you created and boot the VM up again.
