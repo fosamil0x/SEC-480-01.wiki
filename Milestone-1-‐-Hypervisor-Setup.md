@@ -61,3 +61,6 @@
 
 * At this point, I have two VMs, two datastores (with ISOs on datastore2), and a new network and port group for 480-internal.
 <img width="1035" height="473" alt="image" src="https://github.com/user-attachments/assets/4b26fc25-5c28-4450-92b8-c6b0984e49ef" />
+
+### Configuring vyos 480-fw-luc
+* The version of vyos from the ISO we were given is a rolling image, meaning that we need to install the image before proceeding with significant changes. Login using the default credentials (u:vyos p:vyos) and enter `install image` into the console. Go through the default options for everything (Yes, enter, etc). After going through that, reboot the system and log back into the console. 
