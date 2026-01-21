@@ -45,3 +45,10 @@
 
 * Now that I can access my server via the web console, I added a new datastore using all of the default options. 
 <img width="908" height="344" alt="image" src="https://github.com/user-attachments/assets/cad4ef44-aa14-4e22-8ba5-e6294c72066f" />
+
+* From there, I created a virtual network. On Networking -> Virtual Switches, Add standard virtual switch. I named mine 480-internal and removed the uplink. 
+<img width="1042" height="632" alt="image" src="https://github.com/user-attachments/assets/23cabedf-3ee7-4bb4-9539-70608fab24e6" />
+
+* From there, I created a port group to the 480 switch with the same name.
+<img width="841" height="222" alt="image" src="https://github.com/user-attachments/assets/40f29018-a4cf-4193-b6b0-155323af7460" />
+
