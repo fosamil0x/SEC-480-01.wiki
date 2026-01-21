@@ -123,7 +123,7 @@
 
 ### Configuring mgmt 480-mgmt-luc
 
-* Open your MGMT VM and use the Install Xubuntu icon on the desktop to install Xubuntu (shocker). Go through the default options and create a sudo user for now. I used the Minimal Install option. For the user, I used the default champuser username and password. # NOTE: This install may take a while, so don't worry if it is being slow. Go grab coffee if you get too bored :)
+* Open your MGMT VM and use the Install Xubuntu icon on the desktop to install Xubuntu (shocker). Go through the default options and create a sudo user for now. I used the Minimal Install option. For the user, I used the default champuser username and password. # NOTE: This install may take a while, so don't worry if it is being slow. Go grab coffee if you get too bored :) I started mine at 6:13 and it was done at 6:30, so it took around 20 minutes.
 <img width="368" height="379" alt="image" src="https://github.com/user-attachments/assets/b80638cb-c29c-4eb6-8988-42dc0b2f863f" />
 
 * Once the install is complete, use `sudo -i` to become a root user and then use `wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh` to pull the script onto your VM. Make it executable with `chmod +x ubuntu-desktop.sh` and run it using `./ubuntu-desktop.sh`. Let the script run, which may take a little bit.
