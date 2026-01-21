@@ -16,7 +16,7 @@
 * Deploy a 480-WAN based virtual machine (xubuntu-wan)
 
 ## Detailed Steps
-### Rufus and Installing ESXi
+### Rufus and ESXi Initial Setup
 * Download Rufus from the Windows store. This requires admin privs, so get help from a professor or a member of the DevOps team at Leahy.
 * Plug in a USB stick to your computer and open Rufus. Select an ISO (the ESXi ISO) to add to the USB stick. Hit start and allow it to run.
 * Plug in the USB to your server and access your server via IPMI. Use your assigned IP address and credentials. 
@@ -35,4 +35,13 @@
 * Set a root password. DO NOT FORGET THIS PASSWORD. From there, confirm the install.
 <img width="775" height="502" alt="image" src="https://github.com/user-attachments/assets/f4e0ab22-46f7-4597-83d4-3d8ef0e13186" />
 
+* Set your IP address and Hostname via the System Customization Menu (F2)
+<img width="796" height="404" alt="image" src="https://github.com/user-attachments/assets/35b923ab-2fc2-49f6-be8f-cd39580eaa6e" />
 
+* At this point, it should be accessible from the web (as long as your on the same network)
+<img width="942" height="353" alt="image" src="https://github.com/user-attachments/assets/a33f9ceb-6a7a-470b-95ed-cbb121267727" />
+
+### Configuring ESXi via Web Console
+
+* Now that I can access my server via the web console, I added a new datastore using all of the default options. 
+<img width="908" height="344" alt="image" src="https://github.com/user-attachments/assets/cad4ef44-aa14-4e22-8ba5-e6294c72066f" />
