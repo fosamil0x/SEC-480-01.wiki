@@ -27,3 +27,7 @@
 <img width="945" height="805" alt="image" src="https://github.com/user-attachments/assets/92d7e29c-62f9-444d-9c9a-6362c09b763d" />
 * I had to wipe my server because the last user didn't do it. I used the gparted ISO instead of the ESXI ISO to do this. Select the default options and English when booting Gparted. After that, you should see the menu below:
 <img width="784" height="536" alt="image" src="https://github.com/user-attachments/assets/0c931f72-ae3d-462b-8ee2-4ff4013afdf5" />
+* Clear all drives except for your USB. Then use the checkmark to apply the changes.
+<img width="770" height="236" alt="image" src="https://github.com/user-attachments/assets/599cbc5f-6a97-4cae-b15a-70909548b462" />
+* Now that that's done, add the ESXI Installer to your USB via Rufus. This overwrote my gparted data, which is fine. Plug the USB back into the server and use F11 again to boot into the USB. This should bring up the VMWare ESXi loading screen.
+<img width="1001" height="888" alt="image" src="https://github.com/user-attachments/assets/1fecc2be-808c-43e9-ad1d-92000e5d1355" />
