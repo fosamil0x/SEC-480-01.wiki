@@ -134,3 +134,16 @@
 
 * Log in as champuser, then set up networking. Use the edit connections button to get to your netplan and add your proper addressing information.
 <img width="685" height="562" alt="image" src="https://github.com/user-attachments/assets/c892993c-13e1-4593-939c-632d02f12514" />
+
+* Add a named admin user using the following steps:
+
+> adduser USERNAME_HERE # then add your password
+
+> usermod -aG sudo USERNAME_HERE
+
+From this point, you should be caught up to Milestone 1. 
+
+### Reflection / Tips
+* Don't forget to install Xubuntu! I had to redo that part multiple times before I realized I was missing a crucial step. That being said, it also takes a while, so be patient and take your time. 
+* Be aware that other people need your server eventually! I spent a while during class clearing off my server with gparted. Make sure you wipe your server at the end of the semester so other people don't have to do that. 
+* Store passwords safely! These logins are important for the rest of the semester, and some of them cannot be recovered if they are lost. Store them somewhere safe and rely on your memory if you can. 
