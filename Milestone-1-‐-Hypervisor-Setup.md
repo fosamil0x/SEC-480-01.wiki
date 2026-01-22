@@ -143,6 +143,13 @@
 
 From this point, you should be caught up to Milestone 1. 
 
+### Deliverable Checks
+* Have a named sudo user on mgmt box
+* Show IP Address as 10.0.17.100
+* Browse to Champlain.edu
+* Use ` tracepath -bm 4 champlain.edu` to show access to proper networks
+* Show documentation
+
 ### Reflection / Tips
 * Don't forget to install Xubuntu! I had to redo that part multiple times before I realized I was missing a crucial step. That being said, it also takes a while, so be patient and take your time. 
 * Be aware that other people need your server eventually! I spent a while during class clearing off my server with gparted. Make sure you wipe your server at the end of the semester so other people don't have to do that. 
