@@ -42,6 +42,17 @@
 ### SSH from MGMT to your Windows Server for AD Setup
 * Install ADDS, DNS, and create A and PTR records
 * ADDS
+1. `Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools`
+2. `Import-Module ADDSDeployment`
+3. `Install-ADDSForest -DomainName "yourname.local" -InstallDNS`
+<img width="649" height="404" alt="image" src="https://github.com/user-attachments/assets/b1043881-7cbf-41ba-bba1-7d9fe268b9f5" />
+
+<img width="652" height="451" alt="image" src="https://github.com/user-attachments/assets/097cbde5-dc40-4bcd-a463-7c6f1df10729" />
+
+* It rebooted after this point, so my SSH connection ended.
+* Verify that your stuff worked with the command `Get-Service adws,kdc,netlogon,dns` 
+
+* DNS
 1. 
 
  for the following boxes: vcenter.yourname.local at 10.0.17.3, 480-fw-yourname as 10.0.17.2
