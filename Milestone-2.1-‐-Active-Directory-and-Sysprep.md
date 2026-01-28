@@ -20,4 +20,5 @@
 * At this menu, select 5 and change updated to manual. Then select 9 and change timezone to Eastern. **Do these changes BEFORE installing updates.** Lastly, and definitely not least, install all updates using 6. The updates require internet, which is why we used VMNetwork and selected Yes when the network tab popped up on the desktop.
 <img width="990" height="620" alt="image" src="https://github.com/user-attachments/assets/9e85e554-2b2c-4c79-8682-b79863fe25e5" />
 
+* This is also going to require multiple restarts. Pay attention but don't let it bug you too much.
 
