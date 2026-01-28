@@ -76,4 +76,4 @@
 
 * DHCP
 1. Install DHCP using `Install-WindowsFeature -Name DHCP -IncludeManagementTools`. Verify that it installed using `Get-WindowsFeature -Name DHCP`
-2. Create the DHCP Zone using `Add-DHCPServerv4Scope -Name “Employee Scope” -StartRange 10.0.17.101 -EndRange 10.0.17.151 -SubnetMask 255.255.255.0 -State Active`
+2. Create the DHCP Zone using `Add-DhcpServerv4Scope -Name "dhcpscope1" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 | Set-DhcpServerv4OptionValue -DnsServer "10.0.17.4" -Router 10.0.17.2 -DnsDomain "firstname.local"`
