@@ -28,4 +28,24 @@
 * After installing all updates and installing VMware tools, use wget to pull (this script)[https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1] to your machine. Run these commands line by line and be sure to keep an eye out for the commented lines because those are still useful. Remove the # from all but the 3rd line. Set a password ($pw) after the `$pw = Read-Host -AsSecureString` line is read. 
 <img width="857" height="362" alt="image" src="https://github.com/user-attachments/assets/ea6ea3bd-2bd3-457e-a0fa-33c249b202f7" />
 
+* After this script ran, the VM powered off. ** To avoid MAC Address problems later, I removed the Network Adapter from my VM and then added a new one. Click on the dropdown for the new adapter and ensure that the type is Automatic and the address is BLANK. ** Also at this point, you can change the CD/DVD drive to Host Device. 
+<img width="789" height="589" alt="image" src="https://github.com/user-attachments/assets/aee7961a-0016-4d8b-99c9-aa61505997b8" />
+
+* Get SSH ready to go! After the snapshot is ready, put the machine on the 480 internal network and turn the box back on. It may prompt for a new password, which is fine. Set a password that you can remember. Then go to the box and set up networking with the following settings:
+<img width="897" height="557" alt="image" src="https://github.com/user-attachments/assets/03f04d4e-65ff-43ba-897c-4d8fc2b34c7f" />
+
+* Set your hostname using `Rename-Computer -NewName "480-dc1-luc" -Restart` in a powershell prompt.
+
+* This may be frustrating, so if it is an issue, shut off your box, remove the adapter, and add a new one on 480-internal. Once your addresses are set, you can SSH to the Win Srv from your Xubuntu box using `ssh Administrator@10.0.17.2`. Trust the fingerprint and enter the password you set. At this point, you should be able to move forward from your mgmt box.
+<img width="791" height="268" alt="image" src="https://github.com/user-attachments/assets/0d66adcd-5266-46d1-80d9-2b1dc7eb3b3c" />
+
+### SSH from MGMT to your Windows Server for AD Setup
+* Install ADDS, DNS, and create A and PTR records
+* ADDS
+1. 
+
+ for the following boxes: vcenter.yourname.local at 10.0.17.3, 480-fw-yourname as 10.0.17.2
+480-mgmt-yourname at 10.0.17.100
+480-dc1-yourname (just PTR needs to be added) at 10.0.17.4
+
 
