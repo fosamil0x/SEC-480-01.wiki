@@ -51,12 +51,23 @@
 
 * It rebooted after this point, so my SSH connection ended.
 * Verify that your stuff worked with the command `Get-Service adws,kdc,netlogon,dns` 
+* Afterword, create a domain admin user
+1. $password = ConvertTo-SecureString "YourStrongPassword" -AsPlainText -Force
+2. New-ADUser -SamAccountName "firstname-adm" -UserPrincipalName "firstname-adm@firstname.local" -Name "firstname-adm" -Enabled $true -AccountPassword $password -ChangePasswordAtLogon $false
+3. Add-ADGroupMember -Identity "Domain Admins" -Members "firstname-adm"
+* At this point, you should also be able to SSH to your Domain Admin account.
 
 * DNS
-1. 
+* Create DNS zone and records using the following commands
+1. Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Forest" -DynamicUpdate "Secure"
+2. **A RECORD** Add-DnsServerResourceRecordA -Name "HostnameOfDevice" -ZoneName "firstname.local" -IPv4Address "IP.Address.Of.Device" #create an A record for all hosts but the dc
+3. **PTR RECORD** Add-DnsServerResourceRecordPtr -Name "<LastOctet>" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "hostname.firstname.local"
+* Do this for the following devices: vcenter.yourname.local at 10.0.17.3, 480-fw-yourname as 10.0.17.2, 480-mgmt-yourname at 10.0.17.100, 480-dc1-yourname (just PTR needs to be added) at 10.0.17.4
+* To check records, use `Get-DnsServerResourceRecord -ZoneName "firstname.local"`
+* PTR Records: 
+<img width="1016" height="254" alt="image" src="https://github.com/user-attachments/assets/d4b23f48-5f74-4d47-ab32-29ee6daaac80" />
+* A Records (including `-RRType A` flag):
+<img width="802" height="359" alt="image" src="https://github.com/user-attachments/assets/e373dfe3-b917-4c6f-bf2b-568eae10d28c" />
 
- for the following boxes: vcenter.yourname.local at 10.0.17.3, 480-fw-yourname as 10.0.17.2
-480-mgmt-yourname at 10.0.17.100
-480-dc1-yourname (just PTR needs to be added) at 10.0.17.4
 
 
