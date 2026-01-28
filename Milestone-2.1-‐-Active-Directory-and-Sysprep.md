@@ -22,3 +22,5 @@
 
 * This is also going to require multiple restarts. Pay attention but don't let it bug you too much.
 
+* Install VMWare tools from the ESXI console. Either use Actions or use the popup. From Actions, go to Guest OS, then Install VMware Tools
+
