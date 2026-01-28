@@ -25,5 +25,7 @@
 * Install VMWare tools from the ESXI console. Either use Actions or use the popup. From Actions, go to Guest OS, then Install VMware Tools. Then on the desktop, run the setup executable. Run through the default settings and restart the machine when it prompts it.
 <img width="1009" height="457" alt="image" src="https://github.com/user-attachments/assets/803d56c9-a445-414e-b42d-399708adcf68" />
 
-* After installing all updates and installing VMware tools, use wget to pull (this script)[https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1] to your machine. Run these commands line by line and be sure to keep an eye out for the commented lines because those are still useful. Remove the # from all but the 3rd line.
+* After installing all updates and installing VMware tools, use wget to pull (this script)[https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1] to your machine. Run these commands line by line and be sure to keep an eye out for the commented lines because those are still useful. Remove the # from all but the 3rd line. Set a password ($pw) after the `$pw = Read-Host -AsSecureString` line is read. 
+<img width="857" height="362" alt="image" src="https://github.com/user-attachments/assets/ea6ea3bd-2bd3-457e-a0fa-33c249b202f7" />
+
 
