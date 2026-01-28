@@ -59,15 +59,21 @@
 
 * DNS
 * Create DNS zone and records using the following commands
-1. Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Forest" -DynamicUpdate "Secure"
+1. Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Forest" -DynamicUpdate "Secure". Also, add a DNS forwarder using `Add-DnsServerForwarder -IPAddress 8.8.8.8 -PassThru`
 2. **A RECORD** Add-DnsServerResourceRecordA -Name "HostnameOfDevice" -ZoneName "firstname.local" -IPv4Address "IP.Address.Of.Device" #create an A record for all hosts but the dc
 3. **PTR RECORD** Add-DnsServerResourceRecordPtr -Name "<LastOctet>" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "hostname.firstname.local"
 * Do this for the following devices: vcenter.yourname.local at 10.0.17.3, 480-fw-yourname as 10.0.17.2, 480-mgmt-yourname at 10.0.17.100, 480-dc1-yourname (just PTR needs to be added) at 10.0.17.4
 * To check records, use `Get-DnsServerResourceRecord -ZoneName "firstname.local"`
 * PTR Records: 
 <img width="1016" height="254" alt="image" src="https://github.com/user-attachments/assets/d4b23f48-5f74-4d47-ab32-29ee6daaac80" />
+
 * A Records (including `-RRType A` flag):
 <img width="802" height="359" alt="image" src="https://github.com/user-attachments/assets/e373dfe3-b917-4c6f-bf2b-568eae10d28c" />
 
+* Enable RDP
+1. Run `Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
+2. Then run `Enable-NetFirewallRule -DisplayGroup "Remote Desktop"`
 
-
+* DHCP
+1. Install DHCP using `Install-WindowsFeature -Name DHCP -IncludeManagementTools`. Verify that it installed using `Get-WindowsFeature -Name DHCP`
+2. Create the DHCP Zone using `Add-DHCPServerv4Scope -Name “Employee Scope” -StartRange 10.0.17.101 -EndRange 10.0.17.151 -SubnetMask 255.255.255.0 -State Active`
