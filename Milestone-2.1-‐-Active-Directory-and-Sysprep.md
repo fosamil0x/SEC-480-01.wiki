@@ -57,7 +57,7 @@
 3. Add-ADGroupMember -Identity "Domain Admins" -Members "firstname-adm"
 * At this point, you should also be able to SSH to your Domain Admin account.
 
-* DNS
+### SSH from MGMT to your Windows Server for DNS Setup
 * Create DNS zone and records using the following commands
 1. Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Forest" -DynamicUpdate "Secure". Also, add a DNS forwarder using `Add-DnsServerForwarder -IPAddress 8.8.8.8 -PassThru`
 2. **A RECORD** Add-DnsServerResourceRecordA -Name "HostnameOfDevice" -ZoneName "firstname.local" -IPv4Address "IP.Address.Of.Device" #create an A record for all hosts but the dc
@@ -70,11 +70,11 @@
 * A Records (including `-RRType A` flag):
 <img width="802" height="359" alt="image" src="https://github.com/user-attachments/assets/e373dfe3-b917-4c6f-bf2b-568eae10d28c" />
 
-* Enable RDP
+### Enable RDP
 1. Run `Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
 2. Then run `Enable-NetFirewallRule -DisplayGroup "Remote Desktop"`
 
-* DHCP
+### SSH from MGMT to your Windows Server for DHCP Setup
 1. Install DHCP using `Install-WindowsFeature -Name DHCP -IncludeManagementTools`. Verify that it installed using `Get-WindowsFeature -Name DHCP`
 2. Create the DHCP Zone using `Add-DhcpServerv4Scope -Name "dhcpscope1" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 | Set-DhcpServerv4OptionValue -DnsServer "10.0.17.4" -Router 10.0.17.2 -DnsDomain "firstname.local"`
 3. Add the DHCP server to the DC using `Add-DhcpServerInDC -DnsName firstname.local -IpAddress 10.0.17.2`
