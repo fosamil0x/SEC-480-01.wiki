@@ -25,7 +25,7 @@
 * Install VMWare tools from the ESXI console. Either use Actions or use the popup. From Actions, go to Guest OS, then Install VMware Tools. Then on the desktop, run the setup executable. Run through the default settings and restart the machine when it prompts it.
 <img width="1009" height="457" alt="image" src="https://github.com/user-attachments/assets/803d56c9-a445-414e-b42d-399708adcf68" />
 
-* After installing all updates and installing VMware tools, use wget to pull (this script)[https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1] to your machine. Run these commands line by line and be sure to keep an eye out for the commented lines because those are still useful. Remove the # from all but the 3rd line. Set a password ($pw) after the `$pw = Read-Host -AsSecureString` line is read. 
+* After installing all updates and installing VMware tools, use wget to pull [this script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1) to your machine. Run these commands line by line and be sure to keep an eye out for the commented lines because those are still useful. Remove the # from all but the 3rd line. Set a password ($pw) after the `$pw = Read-Host -AsSecureString` line is read. 
 <img width="857" height="362" alt="image" src="https://github.com/user-attachments/assets/ea6ea3bd-2bd3-457e-a0fa-33c249b202f7" />
 
 * After this script ran, the VM powered off. ** To avoid MAC Address problems later, I removed the Network Adapter from my VM and then added a new one. Click on the dropdown for the new adapter and ensure that the type is Automatic and the address is BLANK. ** Also at this point, you can change the CD/DVD drive to Host Device. 
@@ -41,7 +41,7 @@
 
 ### SSH from MGMT to your Windows Server for AD Setup
 * Install ADDS, DNS, and create A and PTR records
-* ADDS
+* ADDS [I used this guide](https://medium.com/@serkanturan_79203/installing-active-directory-with-powershell-ea48de56088c)
 1. `Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools`
 2. `Import-Module ADDSDeployment`
 3. `Install-ADDSForest -DomainName "yourname.local" -InstallDNS`
