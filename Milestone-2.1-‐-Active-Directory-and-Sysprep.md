@@ -11,4 +11,13 @@
 <img width="668" height="369" alt="image" src="https://github.com/user-attachments/assets/b0cf9fb3-4220-4a36-b780-9a5f1b975ccc" />
 <img width="845" height="443" alt="image" src="https://github.com/user-attachments/assets/09c99c5f-93a5-418a-83dd-995a247e96a7" />
 
-*
+* Once you have completed this part of the install, you should reach a window asking to set the default password. At this point, we do NOT want an admin password. Use _CTRL+SHIFT+F3_ to enter audit mode. You should reach the desktop after it loads. I hit Yes on the networks tab and I left the System Preparation Tool alone.
+<img width="1003" height="796" alt="image" src="https://github.com/user-attachments/assets/eec9d8be-32be-4085-a02a-2d0d7cd0c1c7" />
+
+* Open Powershell and enter sconfig
+<img width="636" height="554" alt="image" src="https://github.com/user-attachments/assets/01623b94-4412-4517-9aef-b3257a7e8556" />
+
+* At this menu, select 5 and change updated to manual. Then select 9 and change timezone to Eastern. Lastly, and definitely not least, install all updates using 6. The updates require internet, which is why we used VMNetwork and selected Yes when the network tab popped up on the desktop.
+<img width="1012" height="515" alt="image" src="https://github.com/user-attachments/assets/18f3ede6-c9a7-436f-a61d-a8e2d216ce41" />
+
+
