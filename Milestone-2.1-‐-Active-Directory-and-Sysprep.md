@@ -84,7 +84,7 @@
 <img width="878" height="325" alt="image" src="https://github.com/user-attachments/assets/f2717ab6-b4b3-4237-a574-6d53abeb613b" />
 <img width="987" height="546" alt="image" src="https://github.com/user-attachments/assets/edcdd67d-4ad3-4a28-a92b-c06ce23498e9" />
 
-### Verification Steps and Commands
+### Verification Commands
 * Verify services: Get-Service adws,kdc,netlogon,dns
 * Verify DNS A Records: `Get-DnsServerResourceRecord -ZoneName "firstname.local"`
 * Verify DNS PTR Records: `Get-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType PTR
