@@ -28,7 +28,7 @@
 * After installing all updates and installing VMware tools, use wget to pull [this script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/windows/windows-prep.ps1) to your machine. Run these commands line by line and be sure to keep an eye out for the commented lines because those are still useful. Remove the # from all but the 3rd line. Set a password ($pw) after the `$pw = Read-Host -AsSecureString` line is read. 
 <img width="857" height="362" alt="image" src="https://github.com/user-attachments/assets/ea6ea3bd-2bd3-457e-a0fa-33c249b202f7" />
 
-* After this script ran, the VM powered off. ** To avoid MAC Address problems later, I removed the Network Adapter from my VM and then added a new one. Click on the dropdown for the new adapter and ensure that the type is Automatic and the address is BLANK. ** Also at this point, you can change the CD/DVD drive to Host Device. 
+* After this script ran, the VM powered off. ** To avoid MAC Address problems later, I removed the Network Adapter from my VM and then added a new one. Click on the dropdown for the new adapter and ensure that the type is Automatic and the address is BLANK. ** Also at this point, you can change the CD/DVD drive to Host Device. After this, take a snapshot.
 <img width="789" height="589" alt="image" src="https://github.com/user-attachments/assets/aee7961a-0016-4d8b-99c9-aa61505997b8" />
 
 * Get SSH ready to go! After the snapshot is ready, put the machine on the 480 internal network and turn the box back on. It may prompt for a new password, which is fine. Set a password that you can remember. Then go to the box and set up networking with the following settings:
@@ -42,9 +42,9 @@
 ### SSH from MGMT to your Windows Server for AD Setup
 * Install ADDS, DNS, and create A and PTR records
 * ADDS [I used this guide](https://medium.com/@serkanturan_79203/installing-active-directory-with-powershell-ea48de56088c)
-1. `Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools`
-2. `Import-Module ADDSDeployment`
-3. `Install-ADDSForest -DomainName "yourname.local" -InstallDNS`
+1. Install ADDS Using `Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools`
+2. Import a module for ADDS using `Import-Module ADDSDeployment`
+3. **Be sure that your hostname is set on DC1, then install your forest `Install-ADDSForest -DomainName "yourname.local" -InstallDNS`
 <img width="649" height="404" alt="image" src="https://github.com/user-attachments/assets/b1043881-7cbf-41ba-bba1-7d9fe268b9f5" />
 
 <img width="652" height="451" alt="image" src="https://github.com/user-attachments/assets/097cbde5-dc40-4bcd-a463-7c6f1df10729" />
@@ -52,16 +52,16 @@
 * It rebooted after this point, so my SSH connection ended.
 * Verify that your stuff worked with the command `Get-Service adws,kdc,netlogon,dns` 
 * Afterword, create a domain admin user
-1. $password = ConvertTo-SecureString "YourStrongPassword" -AsPlainText -Force
-2. New-ADUser -SamAccountName "firstname-adm" -UserPrincipalName "firstname-adm@firstname.local" -Name "firstname-adm" -Enabled $true -AccountPassword $password -ChangePasswordAtLogon $false
-3. Add-ADGroupMember -Identity "Domain Admins" -Members "firstname-adm"
+1. Set a password in a variable using `$password = ConvertTo-SecureString "YourStrongPassword" -AsPlainText -Force`
+2. Create the user using `New-ADUser -SamAccountName "firstname-adm" -UserPrincipalName "firstname-adm@firstname.local" -Name "firstname-adm" -Enabled $true -AccountPassword $password -ChangePasswordAtLogon $false`
+3. Add them to the Domain Admins group using `Add-ADGroupMember -Identity "Domain Admins" -Members "firstname-adm"`
 * At this point, you should also be able to SSH to your Domain Admin account.
 
 ### SSH from MGMT to your Windows Server for DNS Setup
 * Create DNS zone and records using the following commands
-1. Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Forest" -DynamicUpdate "Secure". Also, add a DNS forwarder using `Add-DnsServerForwarder -IPAddress 8.8.8.8 -PassThru`
-2. **A RECORD** Add-DnsServerResourceRecordA -Name "HostnameOfDevice" -ZoneName "firstname.local" -IPv4Address "IP.Address.Of.Device" #create an A record for all hosts but the dc
-3. **PTR RECORD** Add-DnsServerResourceRecordPtr -Name "<LastOctet>" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "hostname.firstname.local"
+1. Create a DNS zone using `Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Forest" -DynamicUpdate "Secure"`. Also, add a DNS forwarder using `Add-DnsServerForwarder -IPAddress 8.8.8.8 -PassThru`
+2. Create **A RECORDS** using `Add-DnsServerResourceRecordA -Name "HostnameOfDevice" -ZoneName "firstname.local" -IPv4Address "IP.Address.Of.Device"` #create an A record for all hosts but the dc
+3. Create **PTR RECORDS** using `Add-DnsServerResourceRecordPtr -Name "<LastOctet>" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "hostname.firstname.local"`
 * Do this for the following devices: vcenter.yourname.local at 10.0.17.3, 480-fw-yourname as 10.0.17.2, 480-mgmt-yourname at 10.0.17.100, 480-dc1-yourname (just PTR needs to be added) at 10.0.17.4
 * To check records, use `Get-DnsServerResourceRecord -ZoneName "firstname.local"`
 * PTR Records: 
@@ -83,3 +83,10 @@
 * I created a test VM to make sure that this worked. I did the same steps as my mgmt vm to create a test vm. I left it on a DHCP address on the 480-internal network and it worked!
 <img width="878" height="325" alt="image" src="https://github.com/user-attachments/assets/f2717ab6-b4b3-4237-a574-6d53abeb613b" />
 <img width="987" height="546" alt="image" src="https://github.com/user-attachments/assets/edcdd67d-4ad3-4a28-a92b-c06ce23498e9" />
+
+### Verification Steps and Commands
+* Verify services: Get-Service adws,kdc,netlogon,dns
+* Verify DNS A Records: `Get-DnsServerResourceRecord -ZoneName "firstname.local"`
+* Verify DNS PTR Records: `Get-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType PTR
+* Verify DHCP Scope: `Get-DhcpServerv4Scope`
+* Verify DHCP Server running on DC1: `Get-DhcpServerInDC`
