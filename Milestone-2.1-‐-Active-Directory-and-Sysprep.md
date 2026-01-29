@@ -86,7 +86,7 @@
 
 ### Verification Commands
 * Verify services: Get-Service adws,kdc,netlogon,dns
-* Verify DNS A Records: `Get-DnsServerResourceRecord -ZoneName "firstname.local"`
-* Verify DNS PTR Records: `Get-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType PTR
+* Verify DNS A Records: `Get-DnsServerResourceRecord -ZoneName "firstname.local" -RRType A`
+* Verify DNS PTR Records: `Get-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType PTR`
 * Verify DHCP Scope: `Get-DhcpServerv4Scope`
 * Verify DHCP Server running on DC1: `Get-DhcpServerInDC`
