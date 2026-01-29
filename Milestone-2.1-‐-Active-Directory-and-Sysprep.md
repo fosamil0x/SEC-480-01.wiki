@@ -74,6 +74,21 @@
 1. Run `Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
 2. Then run `Enable-NetFirewallRule -DisplayGroup "Remote Desktop"`
 
+### Install RDP Client on MGMT
+* By default, some versions of Ubuntu used to have a program called Remmina. It isn't included anymore and it hasn't been updated in a while, but it does still work. Install it using the commands below:
+1. Add a repository for the tool using `sudo apt-add-repository ppa:remmina-ppa-team/remmina-next`
+2. Update things using `sudo apt update`
+3. Install the tool and plugins using `sudo apt install remmina remmina-plugin-rdp remmina-plugin-secret`
+4. Make sure it isn't running after you in stall it using `sudo killall remmina`
+* At this point, the client should be installed. Navigate to the Ubuntu menu and search Remmina.
+<img width="447" height="548" alt="image" src="https://github.com/user-attachments/assets/321aa4a7-49e1-4c4b-82de-352c14b3ddc4" />
+
+* Open it and build a profile for RDP connections to your dc1 box.
+<img width="821" height="531" alt="image" src="https://github.com/user-attachments/assets/44524c02-6b6a-422f-add7-b339e7df358e" />
+
+* Select "Save and Connect" to open a connection. A window may ask to confirm that you want to connect, hit yes. After that, it should load a new window with the connection. 
+<img width="972" height="601" alt="image" src="https://github.com/user-attachments/assets/b82f5461-9104-4efd-bd1f-d29fda06aa65" />
+
 ### SSH from MGMT to your Windows Server for DHCP Setup
 1. Install DHCP using `Install-WindowsFeature -Name DHCP -IncludeManagementTools`. Verify that it installed using `Get-WindowsFeature -Name DHCP`
 2. Create the DHCP Zone using `Add-DhcpServerv4Scope -Name "dhcpscope1" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0 | Set-DhcpServerv4OptionValue -DnsServer "10.0.17.4" -Router 10.0.17.2 -DnsDomain "firstname.local"`
