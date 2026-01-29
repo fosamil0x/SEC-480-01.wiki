@@ -85,6 +85,7 @@
 <img width="987" height="546" alt="image" src="https://github.com/user-attachments/assets/edcdd67d-4ad3-4a28-a92b-c06ce23498e9" />
 
 ### Verification Commands
+* Verify Domain: `Get-ADDomain`
 * Verify services: Get-Service adws,kdc,netlogon,dns
 * Verify DNS A Records: `Get-DnsServerResourceRecord -ZoneName "firstname.local" -RRType A`
 * Verify DNS PTR Records: `Get-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType PTR`
