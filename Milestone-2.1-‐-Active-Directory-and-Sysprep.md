@@ -1,7 +1,7 @@
 # Active Directory
 ## Walkthrough
 ### Installing Win Srv 2019 for a Sysprepped AD
-* Create a VM with 2cpu, 4GB of RAM, 90GB of storage, and on the VMNetwork. I named mine 480-addc-luc.
+* Create a VM with 2cpu, 4GB of RAM, 90GB of storage, and on the VMNetwork. I named mine 480-dc1-luc.
 <img width="466" height="316" alt="image" src="https://github.com/user-attachments/assets/eae37b82-39c1-4216-936d-23664eb5fc10" />
 
 * Be sure to select Desktop Experience during the install process. 
