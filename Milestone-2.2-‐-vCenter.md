@@ -24,7 +24,22 @@
 <img width="1017" height="749" alt="image" src="https://github.com/user-attachments/assets/c3821afe-e67b-4bc1-b93e-b9f7507f779e" />
 <img width="1009" height="705" alt="image" src="https://github.com/user-attachments/assets/c81b8aa7-bf27-4d67-9b3a-de9a47fa8921" />
 
-* Be sure that your summary has all of the correct names and addresses. If that's the case, go ahead and hit finish and then go get some coffee.
+* Be sure that your summary has all of the correct names and addresses. If that's the case, go ahead and hit finish and then go get some coffee. This took about 5 minutes.
 
 * Once it's done, you should get to this screen showing that Stage 1 is complete
 <img width="1027" height="693" alt="image" src="https://github.com/user-attachments/assets/ead92ecf-364f-498c-a5bd-58bee308d459" />
+
+### Stage 2
+* After hitting Continue on the end of the Stage 1 screen, you should be brought to the Setup Wizard for Stage 2. 
+<img width="1036" height="752" alt="image" src="https://github.com/user-attachments/assets/a6256c8c-15ee-4e0b-b254-9fe576691125" />
+
+* Hit next and begin the vCenter Server Configuration. Set the "Time synchronization mode" to "Synchronize time with the NTP servers". For the server, enter "pool.ntp.org" without quotes. Leave SSH alone for now. 
+<img width="1022" height="480" alt="image" src="https://github.com/user-attachments/assets/bf050386-45ab-40f3-b835-335a2752b898" />
+
+* It may prompt you to login. Do this with the credentials you set up in Stage 1.
+
+* On the SSO Configuration page, set the "Single Sign-On domain name" to "vsphere.local" without quotes. Leave the username as the default, and set a password (recommended to use the same one as the root password you set in Stage 1).
+<img width="1008" height="696" alt="image" src="https://github.com/user-attachments/assets/bb8db00d-e3be-4b6f-af05-df0187828c7c" />
+
+
+*
