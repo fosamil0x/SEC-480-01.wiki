@@ -70,6 +70,13 @@
 * A Records (including `-RRType A` flag):
 <img width="650" height="239" alt="image" src="https://github.com/user-attachments/assets/3026ebea-a958-4a70-b41d-a252b8d11ce2" />
 
+* If you make a mistake and need to delete a record, here's how to do that in Powershell:
+
+* **A RECORDS** `Remove-DnsServerResourceRecord -ZoneName "firstname.local" -RRType "A" -Name "Hostname" -Force`
+
+* **PTR RECORDS** `Remove-DnsServerResourceRecord -ZoneName "17.0.10.in-addr.arpa" -RRType "PTR" -Name "last_octet" -Force`
+
+
 ### Enable RDP
 1. Run `Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
 2. Then run `Enable-NetFirewallRule -DisplayGroup "Remote Desktop"`
