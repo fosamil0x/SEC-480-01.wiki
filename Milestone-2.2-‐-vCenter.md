@@ -17,4 +17,12 @@
 * Make sure you have your nslookup working for the vcenter record you set up in the previous lab. Open a new terminal window (leave the other one open) and run `nslookup 10.0.17.3`. This should return your vcenter box as shown below:
 <img width="920" height="543" alt="image" src="https://github.com/user-attachments/assets/33a99cf6-2162-4c00-949c-8e04c2b22ac6" />
 
+* Stick with Tiny for the deployment size and hit Next. Then choose the datastore that you added in week 1 (if you added it) and be sure to hit Enable Thin Disk Mode. 
+<img width="1018" height="616" alt="image" src="https://github.com/user-attachments/assets/1156dec1-6297-47b5-a45e-3d1e66e9fb6b" />
+
+* Set the network to 480-internal and add the IP address of the vcenter record you created (10.0.17.3). Set the subnet mask/prefix length to 24, default gateway to your VYOS firewall (10.0.17.2), and your DNS server to your dc1 box (10.0.17.4). 
+<img width="1017" height="749" alt="image" src="https://github.com/user-attachments/assets/c3821afe-e67b-4bc1-b93e-b9f7507f779e" />
+<img width="1009" height="705" alt="image" src="https://github.com/user-attachments/assets/c81b8aa7-bf27-4d67-9b3a-de9a47fa8921" />
+
+* Be sure that your summary has all of the correct names and addresses. If that's the case, go ahead and hit finish and then go get some coffee.
 
