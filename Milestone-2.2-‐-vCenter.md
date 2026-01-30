@@ -49,10 +49,26 @@
 
 * Hit finish and allow the install to complete. This may also take some time. I started at 12:05pm and it finished at 12:19pm. 
 
+### Logging in and Making your Datacenter
 * Once it ends, it'll show a complete screen with the server address to connect to. In a web browser, open that page (or open Firefox if it gives you the error it gave me) and navigate to vcenter.Name.local. Login with your administrator@vsphere.local username and password.
 <img width="1069" height="709" alt="image" src="https://github.com/user-attachments/assets/d83ef404-c470-4014-b1cd-1ade144a64dc" />
 
-This should bring you to the vSphere Client page. On this page, right click on your domain and click "New Datacenter"
+This should bring you to the vSphere Client page. On this page, right click on your domain and click "New Datacenter". Name it 480-yourname.
 <img width="480" height="323" alt="image" src="https://github.com/user-attachments/assets/dae0153a-fc31-4f1a-a2ad-bc10089489bd" />
 
+* These datacenters can hold hosts or clusters of hosts. We're going to add our server to the 480-yourname datacenter. Right click on the datacenter and hit Add Host. This should pull up the add host screen. Add the IP address of your ESXI server (192.168.3.XXX)
+<img width="861" height="248" alt="image" src="https://github.com/user-attachments/assets/4b1c4f81-4f99-455f-8360-ff3f0c4d8972" />
+
+* On Connection Settings, add your credentials for that server. Pass through the security alert with Yes. 
+
+* If everything has worked up to this point, you should see your server's info on the Host Summary page. 
+<img width="931" height="434" alt="image" src="https://github.com/user-attachments/assets/3abcca0e-7869-4b70-ab36-a323dbab289d" />
+
+* Click Next on the Assign License page. Stick with the defaults for Lockdown Mode and VM Location as well.
+
+* Review the Ready to Complete page and ensure your information looks correct. If it is, hit Finish.
+<img width="1130" height="527" alt="image" src="https://github.com/user-attachments/assets/edadfd87-e5c0-4b56-985f-0d896ec15ce9" />
+
+* It may say disconnected for a few seconds, which is normal. Give it a moment and then you should be able to see all your VMs populate!
+<img width="814" height="506" alt="image" src="https://github.com/user-attachments/assets/45911a18-f95a-4bad-a6b9-cd3c536198ee" />
 
