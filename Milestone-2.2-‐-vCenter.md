@@ -41,5 +41,10 @@
 * On the SSO Configuration page, set the "Single Sign-On domain name" to "vsphere.local" without quotes. Leave the username as the default, and set a password (recommended to use the same one as the root password you set in Stage 1).
 <img width="1008" height="696" alt="image" src="https://github.com/user-attachments/assets/bb8db00d-e3be-4b6f-af05-df0187828c7c" />
 
+* On the CEIP page, uncheck the Join box. Hit next.
 
-*
+* This should bring you to the next summary page. Your results should look identical aside from the hostname. 
+<img width="1001" height="667" alt="image" src="https://github.com/user-attachments/assets/56a24740-09a1-40c5-9f22-869da4ef74e0" />
+<img width="805" height="376" alt="image" src="https://github.com/user-attachments/assets/ec07bd2a-d616-47b4-8145-6b0bffcd039f" />
+
+* Hit finish and allow the install to complete. This may also take some time. I started at 12:05pm and it finished at
