@@ -62,13 +62,13 @@
 1. Create a DNS zone using `Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Forest" -DynamicUpdate "Secure"`. Also, add a DNS forwarder using `Add-DnsServerForwarder -IPAddress 8.8.8.8 -PassThru`
 2. Create **A RECORDS** using `Add-DnsServerResourceRecordA -Name "HostnameOfDevice" -ZoneName "firstname.local" -IPv4Address "IP.Address.Of.Device"` #create an A record for all hosts but the dc
 3. Create **PTR RECORDS** using `Add-DnsServerResourceRecordPtr -Name "<LastOctet>" -ZoneName "17.0.10.in-addr.arpa" -PtrDomainName "hostname.firstname.local"`
-* Do this for the following devices: vcenter.yourname.local at 10.0.17.3, 480-fw-yourname as 10.0.17.2, 480-mgmt-yourname at 10.0.17.100, 480-dc1-yourname (just PTR needs to be added) at 10.0.17.4
+* Do this for the following devices: vcenter at 10.0.17.3, 480-fw-yourname as 10.0.17.2, 480-mgmt-yourname at 10.0.17.100, 480-dc1-yourname (just PTR needs to be added) at 10.0.17.4
 * To check records, use `Get-DnsServerResourceRecord -ZoneName "firstname.local"`
 * PTR Records: 
-<img width="1016" height="254" alt="image" src="https://github.com/user-attachments/assets/d4b23f48-5f74-4d47-ab32-29ee6daaac80" />
+<img width="651" height="214" alt="image" src="https://github.com/user-attachments/assets/ffabcbad-e51c-48bf-b9b2-e8614cc2d8af" />
 
 * A Records (including `-RRType A` flag):
-<img width="802" height="359" alt="image" src="https://github.com/user-attachments/assets/e373dfe3-b917-4c6f-bf2b-568eae10d28c" />
+<img width="650" height="239" alt="image" src="https://github.com/user-attachments/assets/3026ebea-a958-4a70-b41d-a252b8d11ce2" />
 
 ### Enable RDP
 1. Run `Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
