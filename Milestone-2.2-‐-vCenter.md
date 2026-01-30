@@ -47,4 +47,12 @@
 <img width="1001" height="667" alt="image" src="https://github.com/user-attachments/assets/56a24740-09a1-40c5-9f22-869da4ef74e0" />
 <img width="805" height="376" alt="image" src="https://github.com/user-attachments/assets/ec07bd2a-d616-47b4-8145-6b0bffcd039f" />
 
-* Hit finish and allow the install to complete. This may also take some time. I started at 12:05pm and it finished at
+* Hit finish and allow the install to complete. This may also take some time. I started at 12:05pm and it finished at 12:19pm. 
+
+* Once it ends, it'll show a complete screen with the server address to connect to. In a web browser, open that page (or open Firefox if it gives you the error it gave me) and navigate to vcenter.Name.local. Login with your administrator@vsphere.local username and password.
+<img width="1069" height="709" alt="image" src="https://github.com/user-attachments/assets/d83ef404-c470-4014-b1cd-1ade144a64dc" />
+
+This should bring you to the vSphere Client page. On this page, right click on your domain and click "New Datacenter"
+<img width="480" height="323" alt="image" src="https://github.com/user-attachments/assets/dae0153a-fc31-4f1a-a2ad-bc10089489bd" />
+
+
