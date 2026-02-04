@@ -10,3 +10,15 @@
 * Updating your ESXI server can take a while, but mine was already up to date. In order to check for updates, go to https://vcenter.name.local:5480 and login using your root credentials. On the menu on the left, go to Update and make sure your VM is updated. 
 <img width="1252" height="744" alt="image" src="https://github.com/user-attachments/assets/a0fb292b-8e2e-4dfa-b082-fcc25e304120" />
 
+### Setting NTP Servers
+* Your NTP server should already be set up correctly on vCenter, so I checked to make sure windows was also pulling from the same place. The commands below should help you figure this out:
+1. See full config using `w32tm /query /configuration`. You should see the following info under [Time Providers]
+<img width="420" height="316" alt="image" src="https://github.com/user-attachments/assets/7630d69f-5db3-4ff4-97b5-08c34fdcad76" />
+
+2. Set it to the correct pool.ntp server using `w32tm /config /manualpeerlist:"0.pool.ntp.org 1.pool.ntp.org" /syncfromflags:manual /update`
+3. Reset it using `w32tm /resync`
+<img width="653" height="144" alt="image" src="https://github.com/user-attachments/assets/7b1da529-0a7a-47a4-b616-950add514a4b" />
+
+<img width="497" height="568" alt="image" src="https://github.com/user-attachments/assets/a8adf65e-61a8-43c7-a2c4-8b9ee58e3e24" />
+
+
