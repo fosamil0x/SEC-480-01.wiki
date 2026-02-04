@@ -30,3 +30,14 @@
 
 <img width="1170" height="365" alt="image" src="https://github.com/user-attachments/assets/13ce459c-9c87-4c8e-a861-70f67ec1830d" />
 
+* Give it plenty of time to reboot, and then log back in with your admimnistrator@vsphere.local credentials. Go back to the Administration > Single Sign On > Configuration menu and click on Add from the Identity Source menu. Your domain name should populate.
+<img width="1200" height="674" alt="image" src="https://github.com/user-attachments/assets/c1bc1379-19f0-4794-81c4-868be777f74e" />
+
+* With your domain fully added, we can add your Domain Admin account to the Administrator group for vCenter. Under Administration > Access Control > Global Permissions, hit Add. Then select your domain, add your domain admin username, and give it the Administrator role. Additionally, you can add the Domain Admins group to the Administrator role and propagate it to children of that group. 
+<img width="897" height="431" alt="image" src="https://github.com/user-attachments/assets/633f34c5-3b6c-42b5-9f7f-3e87e8744267" />
+
+<img width="880" height="475" alt="image" src="https://github.com/user-attachments/assets/2b9d03f5-4864-47d8-b542-b0413f7a46e6" />
+
+At this point, you should be able to login to that domain admin account. 
+<img width="1098" height="352" alt="image" src="https://github.com/user-attachments/assets/7e25afa0-c694-4821-b7ce-af00c12aad57" />
+
