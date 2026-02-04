@@ -1,5 +1,6 @@
 # PowerCLI and Linked Clones
 ## Walkthrough
+## 4.2
 ### Installing Dependinces
 * The following commands allowed me to prep my box for this lab:
 ```
@@ -34,9 +35,13 @@ Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 
 ### Start extracting snapshots to create new base VMs
 * Before creating things, here are some commands that may be helpful for identifying things in your environment:
+
 > See VM Names using `Get-VM`
+
 > See VM Host info using `Get-VMHost`
+
 > See Datastore info using `Get-DataStore`
+
 * Use the following code to create a new base VM from a snapshot. Enter things line by line and substitute your own information as needed
 ```
 #Source VM
@@ -48,11 +53,17 @@ $linkedname = "{0}.linked" -f $vm.name
 #Create the tempory VM
 $linkedvm = New-VM -LinkedClone -Name $linkedname -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
 #Create the Full VM
-$newvm = New-VM -Name "OSofVMYou'reMaking.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
+$newvm = New-VM -Name "OSofVMYou'reMaking.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds #this may be slow, don't sweat it
 #Make a new Snapshot of that VM
 $newvm | new-snapshot -Name "base"
 #Cleanup the temporary linked clone
 $linkedvm | Remove-VM
 ```
-* Complete these steps for vyos, mgmt, and dc1.
+* Complete these steps for dc1, fw, and mgmt. I would highly recommend going slow through this to avoid headaches later! It also may help to run `Get-VM` between the last few steps to make sure things look right. At the end, you should see your new three *.base VMs, your regular VMs, and your vcenter server after running `Get-VM`
+<img width="828" height="559" alt="image" src="https://github.com/user-attachments/assets/6315d4d5-f02f-4985-ad5f-bc3e11c88068" />
 
+## 4.3
+* Although we just made a bunch of VMs and Clones, we aren't quite done yet. Create an Ubuntu server using [this guide]{https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server/}. Long story short, get an ISO of Ubuntu Server (not desktop) from the ISO folder from your course, which should be on the cyber share drive. Give it 2 CPU, 2GB Ram, 20GB Storage Thin Provisioned, and the correct ISO
+<img width="924" height="763" alt="image" src="https://github.com/user-attachments/assets/4721753e-895f-4dce-9d84-bc68aa4b15a8" />
+
+* Power it on and do 
