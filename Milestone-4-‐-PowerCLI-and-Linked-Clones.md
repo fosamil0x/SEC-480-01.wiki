@@ -33,21 +33,26 @@ Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 <img width="455" height="259" alt="image" src="https://github.com/user-attachments/assets/a00da784-1504-4007-b22f-e037a3f48075" />
 
 ### Start extracting snapshots to create new base VMs
-* Use the following code to create a new base VM from a snapshot
+* Before creating things, here are some commands that may be helpful for identifying things in your environment:
+> See VM Names using `Get-VM`
+> See VM Host info using `Get-VMHost`
+> See Datastore info using `Get-DataStore`
+* Use the following code to create a new base VM from a snapshot. Enter things line by line and substitute your own information as needed
 ```
 #Source VM
-$vm=Get-VM -Name server.2019.base
-$snapshot = Get-Snapshot -VM $vm -Name "Base"
-$vmhost = Get-VMHost -Name "esxi1.range.local"
-$ds=Get-DataStore -Name BASEVM
+$vm=Get-VM -Name NameOfVMGoesHere #this should be something like 480-device-firstname if you followed my previous labs
+$snapshot = Get-Snapshot -VM $vm -Name "SnapshotNameGoesHere" #snapshot name should be "base"
+$vmhost = Get-VMHost -Name "Your.ESXI.Server.IP" #IP that you connect to for accessing your ESXI server
+$ds=Get-DataStore -Name DatastoreNameGoesHere #Datastore you created at the start of the semester if you were able to, otherwise just use datastore1
 $linkedname = "{0}.linked" -f $vm.name
 #Create the tempory VM
-$linkedvm = New-VM -LinkedClone -Name $linkedName -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+$linkedvm = New-VM -LinkedClone -Name $linkedname -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
 #Create the Full VM
-$newvm = New-VM -Name "server.2019.base.v2" -VM $linkedvm -VMHost $vmhost -Datastore $ds
-#A new Snap Shot
-$newvm | new-snapshot -Name "Base"
+$newvm = New-VM -Name "OSofVMYou'reMaking.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds
+#Make a new Snapshot of that VM
+$newvm | new-snapshot -Name "base"
 #Cleanup the temporary linked clone
 $linkedvm | Remove-VM
 ```
+* Complete these steps for vyos, mgmt, and dc1.
 
