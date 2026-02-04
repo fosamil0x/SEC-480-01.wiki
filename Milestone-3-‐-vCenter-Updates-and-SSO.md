@@ -41,7 +41,7 @@
 * At this point, you should be able to login to that domain admin account. 
 <img width="1098" height="352" alt="image" src="https://github.com/user-attachments/assets/7e25afa0-c694-4821-b7ce-af00c12aad57" />
 
-* I still had an issue where I couldn't view the SSO Configurations when I was logged in under my domain admin, even with those privileges set. It turns out that I had to add the user to the Administrator group a bit more directly. I found a [guide[(https://knowledge.broadcom.com/external/article/391733/users-with-administrator-role-unable-to.html) that covers how to do it, but the steps are pretty simple:
+* I still had an issue where I couldn't view the SSO Configurations when I was logged in under my domain admin, even with those privileges set. It turns out that I had to add the user to the Administrator group a bit more directly. I found a [guide](https://knowledge.broadcom.com/external/article/391733/users-with-administrator-role-unable-to.html) that covers how to do it, but the steps are pretty simple:
 1. Log in to the vSphere Client using the administrator@vsphere.local account or another account that is already a member of the SSO domain's "Administrators" group.
 2. Navigate to Menu > Administration.
 3. Under Single Sign On, click on Users and Groups.
