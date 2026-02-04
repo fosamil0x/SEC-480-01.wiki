@@ -21,4 +21,12 @@
 
 <img width="497" height="568" alt="image" src="https://github.com/user-attachments/assets/a8adf65e-61a8-43c7-a2c4-8b9ee58e3e24" />
 
+### Domain Joining vCenter
+* On your mgmt box, navigate to vcenter.yourname.local. Using the menu on the left side, navigate to Administration > Single Sign On > Configuration. Then go to Active Directory Domain under Identity Provider and hit Join AD. 
+<img width="1204" height="632" alt="image" src="https://github.com/user-attachments/assets/079d8a8b-fda7-4ac9-83a6-0bdf0c4faf21" />
+
+* Add your credentials and hit Join. That should only take a second to work, but you have to Acknowledge and reboot the box, which may take a while. This can be done in ESXI or you can access it over port 5480 and hit Actions > Reboot.
+<img width="571" height="375" alt="image" src="https://github.com/user-attachments/assets/80c6f5f8-a2a7-4c4e-9828-7867beb7fd28" />
+
+<img width="1170" height="365" alt="image" src="https://github.com/user-attachments/assets/13ce459c-9c87-4c8e-a861-70f67ec1830d" />
 
