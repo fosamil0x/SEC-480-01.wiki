@@ -75,3 +75,22 @@ $linkedvm | Remove-VM
 
 <img width="558" height="631" alt="image" src="https://github.com/user-attachments/assets/ec2fa385-50dc-4d2c-81a2-c50461ad9661" />
 
+* Once that was done, I made a "basevm" folder and a "prod" folder in my vSphere Client from my MGMT box. I put my currently running VMs in prod and my base VMs, including that ubuntu server we just made, in base. I also had a Discovered VMs folder, which autopopulated but I don't think it's an issue. 
+<img width="708" height="517" alt="image" src="https://github.com/user-attachments/assets/4d89b9fe-a946-42aa-8a62-e8c4c446b0bf" />
+
+* Now the process is basically the same as before with creating linked clones, but instead we used the following code:
+```
+#Source VM
+$vm=Get-VM -Name NameOfNewUbuntuServerVMGoesHere #this should be something like ubuntu-25.10-server.base if you did what I did
+$snapshot = Get-Snapshot -VM $vm -Name "SnapshotNameGoesHere" #snapshot name should be "base"
+$vmhost = Get-VMHost -Name "Your.ESXI.Server.IP" #IP that you connect to for accessing your ESXI server
+$ds=Get-DataStore -Name DatastoreNameGoesHere #Datastore you created at the start of the semester if you were able to, otherwise just use datastore1
+$linkedclone = "awx"
+#Create the tempory VM
+$linkedvm = New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
+#Create the Full VM
+$newvm = New-VM -Name "OSofVMYou'reMaking.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds #this may be slow, don't sweat it
+#Make a new Snapshot of that VM
+$newvm | new-snapshot -Name "base"
+#Cleanup the temporary linked clone
+$linkedvm | Remove-VM
