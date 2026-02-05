@@ -95,3 +95,4 @@ $linkedvm = New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot $s
 * We can check the Network Adapter by running `$linkedvm | Get-NetworkAdapter`. It's probably on VM Network. We want to change it to your 480 network using `$linkedvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName 480-internal` (if your network is called 480-internal)
 <img width="783" height="445" alt="image" src="https://github.com/user-attachments/assets/2acdc80e-faa3-4e5d-a65e-2e344e62c3cd" />
 
+* With the network adapter set properly, we can put the new awx VM in the prod folder we created earlier and power the VM on. 
