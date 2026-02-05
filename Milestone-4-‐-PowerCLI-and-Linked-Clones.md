@@ -1,8 +1,8 @@
 # PowerCLI and Linked Clones
 ## Walkthrough
 ## 4.2
-### Installing Dependinces
-* The following commands allowed me to prep my box for this lab:
+### Installing Dependinces on MGMT
+* The following commands allowed me to prep my MGMT VM for this lab:
 ```
 sudo apt install sshpass python3-paramiko git remmina onboard
 sudo apt-add-repository ppa:ansible/ansible
@@ -56,24 +56,25 @@ $linkedvm = New-VM -LinkedClone -Name $linkedname -VM $vm -ReferenceSnapshot $sn
 $newvm = New-VM -Name "OSofVMYou'reMaking.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds #this may be slow, don't sweat it
 #Make a new Snapshot of that VM
 $newvm | new-snapshot -Name "base"
-#Cleanup the temporary linked clone
+#Delete the temporary linked clone
 $linkedvm | Remove-VM
 ```
-* Complete these steps for dc1, fw, and mgmt. I would highly recommend going slow through this to avoid headaches later! It also may help to run `Get-VM` between the last few steps to make sure things look right. At the end, you should see your new three *.base VMs, your regular VMs, and your vcenter server after running `Get-VM`
+* Complete these steps for dc1, fw, and mgmt. I would highly recommend going slow through this to avoid headaches later! It also may help to run `Get-VM` between the last few steps to make sure things look right. At the end, you should see your new three *.base VMs, your regular VMs, and your vCenter server after running `Get-VM`
 <img width="828" height="559" alt="image" src="https://github.com/user-attachments/assets/6315d4d5-f02f-4985-ad5f-bc3e11c88068" />
 
 ## 4.3
 ### Prepping an Ubuntu Server Base VM
-* Although we just made a bunch of VMs and Clones, we aren't quite done yet. Create an Ubuntu server using [this guide](https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server/). Long story short, get an ISO of Ubuntu Server (not desktop) from the ISO folder from your course, which should be on the cyber share drive. Give it 2 CPU, 2GB Ram, 20GB Storage Thin Provisioned, and the correct ISO
+* Although we just made a bunch of VMs and Clones, we aren't quite done yet. Create an Ubuntu server using [this guide](https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server/). Long story short, get an ISO of Ubuntu Server (not desktop) from the ISO folder from your course, which should be on the cyber share drive. Give it 2 CPU, 2GB Ram, 20GB Storage Thin Provisioned, and the correct ISO.
 <img width="924" height="763" alt="image" src="https://github.com/user-attachments/assets/4721753e-895f-4dce-9d84-bc68aa4b15a8" />
 
-* Power it on and do the default settings where it's applicable. Create a username and password. I created a deployer user with the same credentials as we did for the windows dc1 server we created a week or two ago. On the screen that allows you to install OpenSSH, select it. Don't use any of the snap options. 
+* Power it on and do the default settings where it's applicable. Create a username and password. I created a deployer user with the same credentials as we did for the Windows dc1 server we created a week or two ago. On the screen that allows you to install OpenSSH, select it. Don't use any of the snap options. 
 <img width="1136" height="380" alt="image" src="https://github.com/user-attachments/assets/26c730d4-f4b9-43a6-9004-ee8271778cee" />
 
 <img width="937" height="310" alt="image" src="https://github.com/user-attachments/assets/ec225c82-7ac3-4f8b-9643-b36e24da637b" />
 
+* Eventually, you'll reach a screen saying "Installation Complete!". From here, you can cange the Datastore/ISO to Host Device in the settings on ESXI Host Client and restart the box. After restarting, open the VM, login, and use [this script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh) to prep the machine. I ran the script over SSH from my MGMT box to my deployer@ubuntu.server.ip.here machine. Lastly, power down the box and take a snapshot called "base".
+<img width="1333" height="787" alt="image" src="https://github.com/user-attachments/assets/2145e01e-e47c-435a-8a48-f74ad04a9960" />
 
-* Eventually, you'll reach a screen saying "Installation Complete!". From here, you can remove the Datastore/ISO in the settings on ESXI Host Client and restart the box. After restarting, open the VM, login, and use [this script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh) to prep the machine. Lastly, power down the box and take a snapshot called "base"
 <img width="794" height="577" alt="image" src="https://github.com/user-attachments/assets/8b475469-e8b7-45da-96b4-d78684a4aa39" />
 
 <img width="558" height="631" alt="image" src="https://github.com/user-attachments/assets/ec2fa385-50dc-4d2c-81a2-c50461ad9661" />
