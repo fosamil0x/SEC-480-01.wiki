@@ -78,7 +78,7 @@ $linkedvm | Remove-VM
 * Once that was done, I made a "basevm" folder and a "prod" folder in my vSphere Client from my MGMT box. I put my currently running VMs in prod and my base VMs, including that ubuntu server we just made, in base. I also had a Discovered VMs folder, which autopopulated but I don't think it's an issue. 
 <img width="708" height="517" alt="image" src="https://github.com/user-attachments/assets/4d89b9fe-a946-42aa-8a62-e8c4c446b0bf" />
 
-* Now the process is basically the same as before with creating linked clones, but instead we used the following code:
+* Now the process is basically the same as before with creating linked clones, but instead we used the following code to just make the new VM.
 ```
 #Source VM
 $vm=Get-VM -Name NameOfNewUbuntuServerVMGoesHere #this should be something like ubuntu-25.10-server.base if you did what I did
@@ -88,9 +88,10 @@ $ds=Get-DataStore -Name DatastoreNameGoesHere #Datastore you created at the star
 $linkedclone = "awx"
 #Create the tempory VM
 $linkedvm = New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
-#Create the Full VM
-$newvm = New-VM -Name "OSofVMYou'reMaking.base" -VM $linkedvm -VMHost $vmhost -Datastore $ds #this may be slow, don't sweat it
-#Make a new Snapshot of that VM
-$newvm | new-snapshot -Name "base"
-#Cleanup the temporary linked clone
-$linkedvm | Remove-VM
+```
+* To make sure it worked, open your vSphere client again on MGMT and you should see the new VM show up
+<img width="337" height="429" alt="image" src="https://github.com/user-attachments/assets/4e795c62-d833-4b9a-b792-fbb850bd21a3" />
+
+* We can check the Network Adapter by running `$linkedvm | Get-NetworkAdapter`. It's probably on VM Network. We want to change it to your 480 network using `$linkedvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName 480-internal` (if your network is called 480-internal)
+<img width="783" height="445" alt="image" src="https://github.com/user-attachments/assets/2acdc80e-faa3-4e5d-a65e-2e344e62c3cd" />
+
