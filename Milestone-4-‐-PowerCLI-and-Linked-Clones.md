@@ -67,8 +67,11 @@ $linkedvm | Remove-VM
 * Although we just made a bunch of VMs and Clones, we aren't quite done yet. Create an Ubuntu server using [this guide](https://greenmountaincyber.com/docs/topics/vmware/base-vms/ubuntu-server/). Long story short, get an ISO of Ubuntu Server (not desktop) from the ISO folder from your course, which should be on the cyber share drive. Give it 2 CPU, 2GB Ram, 20GB Storage Thin Provisioned, and the correct ISO
 <img width="924" height="763" alt="image" src="https://github.com/user-attachments/assets/4721753e-895f-4dce-9d84-bc68aa4b15a8" />
 
-* Power it on and do the default settings where it's applicable. Create a username and password. On the screen that allows you to install OpenSSH, select it. Don't use any of the snap options. 
-<img width="701" height="325" alt="image" src="https://github.com/user-attachments/assets/d9344636-f389-42aa-a236-54633eb05bef" />
+* Power it on and do the default settings where it's applicable. Create a username and password. I created a deployer user with the same credentials as we did for the windows dc1 server we created a week or two ago. On the screen that allows you to install OpenSSH, select it. Don't use any of the snap options. 
+<img width="1136" height="380" alt="image" src="https://github.com/user-attachments/assets/26c730d4-f4b9-43a6-9004-ee8271778cee" />
+
+<img width="937" height="310" alt="image" src="https://github.com/user-attachments/assets/ec225c82-7ac3-4f8b-9643-b36e24da637b" />
+
 
 * Eventually, you'll reach a screen saying "Installation Complete!". From here, you can remove the Datastore/ISO in the settings on ESXI Host Client and restart the box. After restarting, open the VM, login, and use [this script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh) to prep the machine. Lastly, power down the box and take a snapshot called "base"
 <img width="794" height="577" alt="image" src="https://github.com/user-attachments/assets/8b475469-e8b7-45da-96b4-d78684a4aa39" />
