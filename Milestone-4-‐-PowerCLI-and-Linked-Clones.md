@@ -93,6 +93,10 @@ $linkedclone = "awx"
 #Create the tempory VM
 $linkedvm = New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ds
 ```
+### Scripting, Validating, and Further Configuring your New VM
+
+* Additionally, we were instructed to script this process using PowerCLI. I have a link to my script [here](https://github.com/fosamil0x/SEC-480-01/blob/main/vmsetup.ps1)
+
 * To make sure it worked, open your vSphere client again on MGMT and you should see the new VM show up
 <img width="337" height="429" alt="image" src="https://github.com/user-attachments/assets/4e795c62-d833-4b9a-b792-fbb850bd21a3" />
 
