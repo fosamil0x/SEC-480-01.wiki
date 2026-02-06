@@ -72,7 +72,11 @@ $linkedvm | Remove-VM
 
 <img width="937" height="310" alt="image" src="https://github.com/user-attachments/assets/ec225c82-7ac3-4f8b-9643-b36e24da637b" />
 
-* Eventually, you'll reach a screen saying "Installation Complete!". From here, you can cange the Datastore/ISO to Host Device in the settings on ESXI Host Client and restart the box. After restarting, open the VM, login, and use [this script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh) to prep the machine. I ran the script over SSH from my MGMT box to my deployer@ubuntu.server.ip.here machine. Lastly, power down the box and take a snapshot called "base".
+* Eventually, you'll reach a screen saying "Installation Complete!". From here, you can cange the Datastore/ISO to Host Device in the settings on ESXI Host Client and restart the box. After restarting, open the VM, login, and use [this script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh) to prep the machine. I ran the script over SSH from my MGMT box to my deployer@ubuntu.server.ip.here machine. 
+
+* IMPORTANT!! For some reason, my Netplan was broken and it still had dhcp6 and a MAC address (???) in it. REMOVE BOTH of those things. The screenshot below shows what a netplan should look like for this box.
+
+Lastly, power down the box and take a snapshot called "base".
 <img width="1333" height="787" alt="image" src="https://github.com/user-attachments/assets/2145e01e-e47c-435a-8a48-f74ad04a9960" />
 
 <img width="794" height="577" alt="image" src="https://github.com/user-attachments/assets/8b475469-e8b7-45da-96b4-d78684a4aa39" />
