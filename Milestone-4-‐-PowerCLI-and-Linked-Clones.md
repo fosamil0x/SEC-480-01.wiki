@@ -33,7 +33,7 @@ Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
 * Connect to your vCenter Server over Powershell. In a Powershell window, define your server as a variable using `$vcenter="vcenter.firstname.local"` and connect using `Connect-VIServer -Server $vcenter`. This will prompt a login, which should be successful after providing your adm@name.local account credentials.
 <img width="455" height="259" alt="image" src="https://github.com/user-attachments/assets/a00da784-1504-4007-b22f-e037a3f48075" />
 
-### Start extracting snapshots to create new base VMs
+### Extracting Snapshots to Create New Base VMs
 * Before creating things, here are some commands that may be helpful for identifying things in your environment:
 
 > See VM Names using `Get-VM`
