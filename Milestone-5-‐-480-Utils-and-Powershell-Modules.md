@@ -29,4 +29,7 @@
 * Enter the code below to modify your path, which will set VsCode to use your current path as the proper directory. Make sure there's no extra slashes.
 <img width="783" height="463" alt="image" src="https://github.com/user-attachments/assets/c140b7f3-d690-4759-b8e8-1a74d8f8f0c4" />
 
+* Save that file, Then close and reopen VsCode. In your newly opened window, run `$env:PSModulePath` and it should return something like this:
+<img width="807" height="150" alt="image" src="https://github.com/user-attachments/assets/44e82c1c-4249-41e9-ba8d-973f3d748576" />
 
+* From here, run `Import-Module '480-utils' -Force. This should only take a second.
