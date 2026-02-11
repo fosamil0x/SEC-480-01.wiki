@@ -32,4 +32,5 @@
 * Save that file, Then close and reopen VsCode. In your newly opened window, run `$env:PSModulePath` and it should return something like this:
 <img width="807" height="150" alt="image" src="https://github.com/user-attachments/assets/44e82c1c-4249-41e9-ba8d-973f3d748576" />
 
-* From here, run `Import-Module '480-utils' -Force. This should only take a second.
+* From here, run `Import-Module '/home/luc-480/Desktop/SEC-480-01/480-utils/480-utils.psm1' -Force. This should only take a second.
+<img width="916" height="123" alt="image" src="https://github.com/user-attachments/assets/494844e1-509c-49c9-a7a3-e092264060d3" />
