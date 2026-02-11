@@ -35,4 +35,8 @@
 * From here, run `Import-Module '/home/luc-480/Desktop/SEC-480-01/480-utils/480-utils.psm1' -Force`. This should only take a second.
 <img width="916" height="123" alt="image" src="https://github.com/user-attachments/assets/494844e1-509c-49c9-a7a3-e092264060d3" />
 
+* I then made a new function for connection to my server. The screenshot below shows it:<img width="1666" height="902" alt="image" src="https://github.com/user-attachments/assets/091c6956-5fe3-4dce-ad56-954f7ff27127" />
+
+* I also had to run a command to import the PowerCLI module in VsCode. I ran `Install-Module -name VMware.PowerCLI -Scope CurrentUser` to get that set up. I then entered "y" and let it install. I then imported my script again with the `Import-Module` command again and then ran my function using `480connect -server "vcenter.luc.local". This prompted for my credentials! After connecting, I ran it again and it provided the message I wrote saying that it was already connected. 
+<img width="2200" height="554" alt="image" src="https://github.com/user-attachments/assets/dc3ceca6-e998-46d9-bdf8-0f39c14116b0" />
 
