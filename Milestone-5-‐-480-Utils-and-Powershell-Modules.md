@@ -40,3 +40,5 @@
 * I also had to run a command to import the PowerCLI module in VsCode. I ran `Install-Module -name VMware.PowerCLI -Scope CurrentUser` to get that set up. I then entered "y" and let it install. I then imported my script again with the `Import-Module` command again and then ran my function using `480connect -server "vcenter.luc.local". This prompted for my credentials! After connecting, I ran it again and it provided the message I wrote saying that it was already connected. 
 <img width="2200" height="554" alt="image" src="https://github.com/user-attachments/assets/dc3ceca6-e998-46d9-bdf8-0f39c14116b0" />
 
+* At this point, it's not worth me writing an entire wiki to explain my script. However, the content of my scripts is all available here:
+[My 480 homepage](https://github.com/fosamil0x/SEC-480-01). Click through my .json, .psm1, driver, and .psd to get a sense of what I was doing for the remainder of the lab. 
