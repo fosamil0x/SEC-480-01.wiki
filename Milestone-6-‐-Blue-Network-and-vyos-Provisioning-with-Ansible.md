@@ -8,6 +8,7 @@
 
 ### Removing a Virtual Switch
 <img width="970" height="129" alt="image" src="https://github.com/user-attachments/assets/ee9967af-8865-446d-981d-fc100bd4fdf6" />
+
 * This command may be helpful if you are testing switches with random names that you don't need to keep. 
 
 ### Ansible Ping
