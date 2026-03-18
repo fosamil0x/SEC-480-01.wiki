@@ -36,10 +36,19 @@
 * This concludes 7.2 - Static Route for Blue and 480 Over 480-fw-luc and DHCP on fw-blue7-luc
 
 ### 7.3 - Post Provisioning Rocky-1-3 with Ansible
-* I realized I didn't have a deployer user on my mgmt box, so I created one with the following commands:
-```
-sudo adduser deployer
-# set a password, I used the same one for deployer on all of my VMs
-sudo usermod -aG sudo deployer
-```
-* I then logged into deployer using `su - deployer` and deployer's password. I then created an SSH key by running `ssh-keygen -t rsa`. I copied the public key that was generated into a new inventory file for linux systems so that I could have a passwordless ssh user set up. 
+* I created an SSH key by running `ssh-keygen -t rsa` as my luc-480 user. I copied the public key that was generated into a new inventory file for linux systems so that I could have a passwordless ssh user set up.
+
+* I then created two files for setting up the rocky-X VMS . These files were used by ansible to make a few changes to each box.
+* [Playbook](https://github.com/fosamil0x/SEC-480-01/blob/main/ansible/rocky-playbook.yml) - This is the playbook that I used, which sets up the passwordless SSH user, IPs, sudoers stuff, and hostname using commands.
+* [Inventory YML](https://github.com/fosamil0x/SEC-480-01/blob/main/ansible/inventories/linux.yaml) - This is a new inventory file that I created which uses .yml instead of .txt. This is to connect to those rocky-X VMs and make the changes needed. 
+* NOTE: Credit for both of these files goes to the Green Mountain Cyber video available [here](https://drive.google.com/file/d/1KwNME-Vji3SvGrjl3CP8-dHzcFQDTCjP/view). This video shows the syntax for both of those files but from the instructor's environment.
+
+<img width="1722" height="1738" alt="image" src="https://github.com/user-attachments/assets/b900aa8a-4245-4161-8697-e4276627a767" />
+
+* The screenshot above shows the NEW IP's for each of the boxes. 
+
+<img width="1046" height="270" alt="image" src="https://github.com/user-attachments/assets/ef39fd9e-d8db-4c24-9dd9-58533ee6f53e" />
+
+* This screenshot shows that I can ssh and then sudo to root without a password!
+
+* This concludes 7.3 - Post Provisioning Rocky-1-3 with Ansible.
