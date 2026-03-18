@@ -34,3 +34,12 @@
 <img width="1722" height="1738" alt="image" src="https://github.com/user-attachments/assets/aed0a928-2cd2-4b24-a95b-0dba09e561e2" />
 
 * This concludes 7.2 - Static Route for Blue and 480 Over 480-fw-luc and DHCP on fw-blue7-luc
+
+### 7.3 - Post Provisioning Rocky-1-3 with Ansible
+* I realized I didn't have a deployer user on my mgmt box, so I created one with the following commands:
+```
+sudo adduser deployer
+# set a password, I used the same one for deployer on all of my VMs
+sudo usermod -aG sudo deployer
+```
+* I then logged into deployer using `su - deployer` and deployer's password. I then created an SSH key by running `ssh-keygen -t rsa`. I copied the public key that was generated into a new inventory file for linux systems so that I could have a passwordless ssh user set up. 
