@@ -3,7 +3,7 @@
 ### 7.1 Create a Rocky 9.1 (9.7) Base VM
 <img width="1243" height="695" alt="image" src="https://github.com/user-attachments/assets/3747ff4d-3519-4354-9d16-97867f0b04a9" />
 
-* I grabbed a Rocky 9.7 Minimal ISO from their official site [from here](https://rockylinux.org/download?arch=x86_64)
+* I grabbed a Rocky 9.7 Minimal ISO from their official site [from here](https://rockylinux.org/download?arch=x86_64). I then made a new vm called rocky.base with 2cpu, 2GB ram, 25GB thin provisioned storage, and put it on my 480-internal network.
 
 <img width="1265" height="512" alt="image" src="https://github.com/user-attachments/assets/b3b56c7e-3b2f-4fd4-a7f6-3bcccf49a463" />
 
