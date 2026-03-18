@@ -21,7 +21,7 @@
 
 * This concludes 7.1 - Create a Rocky 9.1 (9.7) Base VM
 
-### 7.2 Static route for Blue and 480 over 480-fw-luc and DHCP on fw-blue7-luc
+### 7.2 - Static Route for Blue and 480 Over 480-fw-luc and DHCP on fw-blue7-luc
 <img width="1366" height="870" alt="image" src="https://github.com/user-attachments/assets/ea2c5d69-3026-4a3f-bf6b-788eaf20e322" />
 
 * I SSH'd to my vyos firewall from my mgmt box and set a rule using `set protocols static route 10.0.5.0/24 next-hop 10.0.17.200`. I then committed and saved my changes.
@@ -30,4 +30,7 @@
 * [Inventory YML](https://github.com/fosamil0x/SEC-480-01/blob/main/ansible/inventories/fw-blue7-luc-inv.yml) - This is a new inventory file that I created which uses .yml instead of .txt. This is to help future proof things a little and just make things run better overall. 
 * NOTE: Credit for both of these files goes to the Green Mountain Cyber video available [here](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view). This video shows the syntax for both of those files but from the instructor's environment. 
 
-* After running the playbook, I used my driver file and 480-utils file to create new linked clones (rocky-1, rocky-2, and rocky-3), set them to the blue7-lan that I created last lab, and start the linked clones. After letting things get addresses, I ran get-ip from my 480-utils from each of my boxes and saw that DHCP addresses were assigned properly for those boxes from the blue7 DHCP scope. 
+* After running the playbook, I used my driver file and 480-utils file to create new linked clones (rocky-1, rocky-2, and rocky-3), set them to the blue7-lan that I created last lab, and start the linked clones. After letting things get addresses, I ran get-ip from my 480-utils from each of my boxes and saw that DHCP addresses were assigned properly for those boxes from the blue7 DHCP scope, as shown below:
+<img width="1722" height="1738" alt="image" src="https://github.com/user-attachments/assets/aed0a928-2cd2-4b24-a95b-0dba09e561e2" />
+
+* This concludes 7.2 - Static Route for Blue and 480 Over 480-fw-luc and DHCP on fw-blue7-luc
