@@ -25,3 +25,7 @@
 <img width="1366" height="870" alt="image" src="https://github.com/user-attachments/assets/ea2c5d69-3026-4a3f-bf6b-788eaf20e322" />
 * I SSH'd to my vyos firewall from my mgmt box and set a rule using `set protocols static route 10.0.5.0/24 next-hop 10.0.17.200`. I then committed and saved my changes.
 
+* I then created two files for setting up DHCP on my fw-blue7-luc box. These files were used by ansible to set up that DHCP scope.
+* [Playbook](https://github.com/fosamil0x/SEC-480-01/blob/main/ansible/vyos-blue7.yml) - This is the playbook that I used, which sets up the dhcp service using commands.
+* [Inventory YML](https://github.com/fosamil0x/SEC-480-01/blob/main/ansible/inventories/fw-blue7-luc-inv.yml) - This is a new inventory file that I created which uses .yml instead of .txt. This is to help future proof things a little and just make things run better overall. 
+* NOTE: Credit for both of these files goes to the Green Mountain Cyber video available [here](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view). This video shows the syntax for both of those files but from the instructor's environment. 
