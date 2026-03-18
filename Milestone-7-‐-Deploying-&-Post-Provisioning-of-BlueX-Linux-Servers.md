@@ -21,4 +21,7 @@
 
 * This concludes 7.1 - Create a Rocky 9.1 (9.7) Base VM
 
-### 7.2 Static route for Blue and 480 over 480-fw-luc and DHCP on blue7-fw-luc
+### 7.2 Static route for Blue and 480 over 480-fw-luc and DHCP on fw-blue7-luc
+<img width="1366" height="870" alt="image" src="https://github.com/user-attachments/assets/ea2c5d69-3026-4a3f-bf6b-788eaf20e322" />
+* I SSH'd to my vyos firewall from my mgmt box and set a rule using `set protocols static route 10.0.5.0/24 next-hop 10.0.17.200`. I then committed and saved my changes.
+
