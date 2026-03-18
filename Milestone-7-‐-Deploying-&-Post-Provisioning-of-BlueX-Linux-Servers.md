@@ -20,3 +20,5 @@
 <img width="1029" height="414" alt="image" src="https://github.com/user-attachments/assets/52dc2330-0904-4598-9a07-0be5095b65fc" />
 
 * This concludes 7.1 - Create a Rocky 9.1 (9.7) Base VM
+
+### 7.2 Static route for Blue and 480 over 480-fw-luc and DHCP on blue7-fw-luc
