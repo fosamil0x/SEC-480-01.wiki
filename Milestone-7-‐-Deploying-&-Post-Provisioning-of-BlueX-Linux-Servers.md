@@ -1,6 +1,6 @@
 # Milestone 7 - Deploying & Post Provisioning of BlueX Linux Servers
 ## Walkthrough
-### 7.1 Create a Rocky 9.1 Base VM
+### 7.1 Create a Rocky 9.1 (9.7) Base VM
 <img width="1243" height="695" alt="image" src="https://github.com/user-attachments/assets/3747ff4d-3519-4354-9d16-97867f0b04a9" />
 
 * I grabbed a Rocky 9.7 Minimal ISO from their official site [from here](https://rockylinux.org/download?arch=x86_64)
@@ -8,3 +8,15 @@
 <img width="1265" height="512" alt="image" src="https://github.com/user-attachments/assets/b3b56c7e-3b2f-4fd4-a7f6-3bcccf49a463" />
 
 * I set up the root user and also created a deployer user that I gave admin privs.
+
+<img width="1209" height="748" alt="image" src="https://github.com/user-attachments/assets/155e95d7-0f74-4ba0-8015-eff1195c1fed" />
+* I also was having issues with networking on this box. It turns out that my DHCP scope was broken (even though it worked before break?) and it lost it's router and dns server. I went through the GUI to delete the broken scope and make a fresh one with the same settings as I used in Milestone 4. This fixed my issues just fine and I was able to move forward.
+
+* I installed wget so that I could pull a sys-prep script from [this site](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh).
+<img width="1221" height="317" alt="image" src="https://github.com/user-attachments/assets/f99674b3-9fcf-4d5e-965a-c26c97292256" />
+
+* I then pulled the script, made it executable, and ran it. I forgot to add sudo so it failed, but be sure to run it with sudo. This may take a bit of time because it's installing and removing a few things, so be patient and let it do it's thing. You'll know it's done when the box shuts off. From that point, I made a snapshot called "base". 
+
+<img width="1029" height="414" alt="image" src="https://github.com/user-attachments/assets/52dc2330-0904-4598-9a07-0be5095b65fc" />
+
+* This concludes 7.1 - Create a Rocky 9.1 (9.7) Base VM
