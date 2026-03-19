@@ -62,6 +62,10 @@
 * [Inventory YML](https://github.com/fosamil0x/SEC-480-01/blob/main/ansible/inventories/linux.yaml) - This is a new inventory file that I created which uses .yml instead of .txt. This is to connect to those ubuntu-X VMs and make the changes needed. 
 * NOTE: Credit for both of these files goes to the Green Mountain Cyber video available [here](https://drive.google.com/file/d/1KwNME-Vji3SvGrjl3CP8-dHzcFQDTCjP/view). This video shows the syntax for both of those files but from the instructor's environment. The ubuntu one is a little different, but it's very similar.
 
+* NOTE: After a ton of troubleshooting, I tried a ton of different things but kept getting different errors. I ended up manually creating the 480 file under /etc/suders.d for both ubuntu-1 and ubuntu-2. I then removed those two blocks from my ansible playbook and moved forward. Everything else worked properly. I think the main issue was that ubuntu 25.10 expects users to write files using `sudo visudo`, but ansible doesn't do that. I will put those blocks back in my script before I upload them, but otherwise I couldn't get it to work.
+
+* Specifically, on both of the ubuntu boxes, I ran `sudo visudo /etc/sudoers.d/480` and put `deployer ALL=(ALL) NOPASSWD: ALL`. I then saved the file and removed the sudoers.d content from my playbooks and ran them again. This was the only way that I could get things to work. In retrospect, I would have done this before taking a base snapshot so that the new clones that are being created have a passwordless ansible user built in and ready to go. 
+
 <img width="900" height="408" alt="image" src="https://github.com/user-attachments/assets/1c44c2d7-78fa-4023-9816-31a8c112aeac" />
 
 * The screenshot above shows the NEW IP's for each of the boxes. 
