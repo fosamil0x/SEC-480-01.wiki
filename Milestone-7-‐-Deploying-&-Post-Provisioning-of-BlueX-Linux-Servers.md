@@ -52,3 +52,22 @@
 * This screenshot shows that I can ssh and then sudo to root without a password!
 
 * This concludes 7.3 - Post Provisioning Rocky-1-3 with Ansible.
+
+
+### 7.4 - Post Provisioning Ubuntu-1 and -2 with Ansible
+* I created an SSH key by running `ssh-keygen -t rsa` as my luc-480 user. I copied the public key that was generated into a new inventory file for linux systems so that I could have a passwordless ssh user set up.
+
+* I then created two files for setting up the Ubuntu-X VMS . These files were used by ansible to make a few changes to each box.
+* [Playbook](https://github.com/fosamil0x/SEC-480-01/blob/main/ansible/ubuntu-playbook.yml) - This is the playbook that I used, which sets up the passwordless SSH user, IPs, sudoers stuff, and hostname using commands for the ubuntu servers.
+* [Inventory YML](https://github.com/fosamil0x/SEC-480-01/blob/main/ansible/inventories/linux.yaml) - This is a new inventory file that I created which uses .yml instead of .txt. This is to connect to those ubuntu-X VMs and make the changes needed. 
+* NOTE: Credit for both of these files goes to the Green Mountain Cyber video available [here](https://drive.google.com/file/d/1KwNME-Vji3SvGrjl3CP8-dHzcFQDTCjP/view). This video shows the syntax for both of those files but from the instructor's environment. The ubuntu one is a little different, but it's very similar.
+
+<img width="900" height="408" alt="image" src="https://github.com/user-attachments/assets/1c44c2d7-78fa-4023-9816-31a8c112aeac" />
+
+* The screenshot above shows the NEW IP's for each of the boxes. 
+
+<img width="679" height="403" alt="image" src="https://github.com/user-attachments/assets/2a6a7313-8339-484f-a295-d31a1a34ca58" />
+
+* This screenshot shows that I can ssh and then sudo to root without a password!
+
+* This concludes 7.4 - Post Provisioning Ubuntu-1 and -2 with Ansible.
